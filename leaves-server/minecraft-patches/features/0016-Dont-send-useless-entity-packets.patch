@@ -43,5 +43,5 @@ index e46f95b19da1c14f240ec6697f22b5e220e0a835..b62697055cde66874d5d0624347b169f
 +    // Leaves end - dont send useless entity packets
 +
      public void removePairing(final ServerPlayer player) {
-         this.entity.stopSeenByPlayer(player);
-         player.connection.send(new ClientboundRemoveEntitiesPacket(this.entity.getId()));
+         // Paper start - Rework map holder tracking
+         if (this.mapFrameViewers.remove(player)) {

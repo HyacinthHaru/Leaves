@@ -42,7 +42,7 @@ index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c
              } else if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.CROUCHING)) {
                  actualPose = Pose.CROUCHING;
 @@ -499,7 +499,7 @@ public abstract class Player extends Avatar implements ContainerUser {
-         super.aiStep();
+         this.checkInventoryMaps(); // Paper - Rework map holder tracking - inventory and equipment have been ticked, maps that were not ticked have left the inventory
          this.yHeadRot = this.getYRot();
          this.setSpeed((float)this.getAttributeValue(Attributes.MOVEMENT_SPEED));
 -        if (this.getHealth() > 0.0F && !this.isSpectator()) {
