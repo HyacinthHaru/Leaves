@@ -5,10 +5,10 @@ Subject: [PATCH] Replay Mod API
 
 
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index fd43ae39a7db49f06b412adcc525afa86da9ffab..d0dc42bc30e81b6d7283dc1b3a42cab55fecafc7 100644
+index 57d2ede0d3692b9ed6cd27a29e4e6f9dc1c8a612..66fe601d21ece91de0264deb227014e369f65eaa 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -3021,4 +3021,10 @@ public final class Bukkit {
+@@ -3102,4 +3102,10 @@ public final class Bukkit {
          return server.getBotManager();
      }
      // Leaves end - Bot API
@@ -20,10 +20,10 @@ index fd43ae39a7db49f06b412adcc525afa86da9ffab..d0dc42bc30e81b6d7283dc1b3a42cab5
 +    // Leaves end - Photographer API
  }
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 44f8945353614ced8fc20ff4cf5e17222700760c..4b37b44ff78503d4a1de808f5d429605f0de289c 100644
+index 5649899e2cab2cca8d7a1a37f5dd7bda7ab767d8..cfc9afd3b9ad30c11a3a54ed3ba41bceb2101aeb 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2785,4 +2785,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+@@ -2818,4 +2818,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
       */
      @NotNull org.leavesmc.leaves.entity.bot.BotManager getBotManager();
      // Leaves end - Bot API

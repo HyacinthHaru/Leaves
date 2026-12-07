@@ -6,10 +6,10 @@ Subject: [PATCH] Leaves Plugin
 This patch is licensed under the MIT license.
 
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index ada86f4d598ac6774eabfd745f36bb759ad3a4ac..52c78b1d12ff49777eb2eb89b6c5db4f668313af 100644
+index 7fce951a2d0629609c38fa0980027b4a9f00b555..3b8802cf2f7474c457415db04fd6aeb3f9416619 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -3011,6 +3011,12 @@ public final class Bukkit {
+@@ -3092,6 +3092,12 @@ public final class Bukkit {
          server.restart();
      }
  
@@ -23,12 +23,12 @@ index ada86f4d598ac6774eabfd745f36bb759ad3a4ac..52c78b1d12ff49777eb2eb89b6c5db4f
      /**
       * Returns a bot manager.
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index 1359fb4055f1995aeea78bdd285b08b2524fa73b..7138a624c636c5d29d809534f560f67866507545 100644
+index 90d18607988fa4f2a0bf32d11ca23a6fba2e9210..652032b0b0c0cd63a190d2e9b7797d34845d105c 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2777,6 +2777,10 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
-     void allowPausing(@NotNull org.bukkit.plugin.Plugin plugin, boolean value);
-     // Paper end - API to check if the server is sleeping
+@@ -2810,6 +2810,10 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
+      */
+     @Nullable String getContact();
  
 +    // Leaves start - Feature API
 +    org.leavesmc.leaves.plugin.FeatureManager getFeatureManager();
