@@ -4,6 +4,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
@@ -144,7 +145,7 @@ public class CounterCommand extends LeavesSubcommand {
                 counter.reset(MinecraftServer.getServer());
                 context.getSender().sendMessage(join(spaces(),
                     text("Restarted counter", GRAY),
-                    text(color.getName(), TextColor.color(color.getTextColor()))
+                    text(color.getName(), TextColor.color(CommonColors.TEXTURE_TINT_COLORS.pick(color)))
                 ));
                 return true;
             }

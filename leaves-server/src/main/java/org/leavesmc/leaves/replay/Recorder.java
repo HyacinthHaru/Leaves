@@ -96,7 +96,7 @@ public class Recorder extends Connection {
         metaData.mcversion = SharedConstants.getCurrentVersion().name();
 
         // TODO start event
-        this.savePacket(new ClientboundLoginFinishedPacket(photographer.getGameProfile(), java.util.UUID.randomUUID()), ConnectionProtocol.LOGIN); // Leaves - 26.2: sessionId added
+        this.savePacket(new ClientboundLoginFinishedPacket(photographer.getGameProfile(), java.util.UUID.randomUUID(), (byte) 0), ConnectionProtocol.LOGIN); // Leaves - 26.2: sessionId added
         this.startConfiguration();
 
         savePacket(ClientboundPlayerPositionPacket.of(photographer.getId(), PositionMoveRotation.of(photographer), Collections.emptySet()));

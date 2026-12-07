@@ -319,7 +319,7 @@ index 37c9f983ae89c497f44a1b7967d741abf909e0a0..d7fb2505f2a86ca0d81f144624ef2e1a
  
              this.setListData(players);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index b6b7fd8df961d6c079b5425eb2137478ee59414c..490c872a2ae143e72a811267aaa482a06d91a89e 100644
+index 85e27b0d50f266e997729e89d0ada634d1c0182e..76887c9d4357f6f6b0a69d4468422ca9534bb208 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -3123,7 +3123,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -341,7 +341,7 @@ index b6b7fd8df961d6c079b5425eb2137478ee59414c..490c872a2ae143e72a811267aaa482a0
                  }
                  // Leaves end - skip
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 012c827b533afb3905a5b3bdb52449fc361783f1..021706d03909db9901caddbc6f1369ae3dbe2dc4 100644
+index 012c827b533afb3905a5b3bdb52449fc361783f1..35aa92e0093fc5ace5a6ec478ea872c62e30f579 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -130,6 +130,7 @@ public abstract class PlayerList {
@@ -424,7 +424,7 @@ index 012c827b533afb3905a5b3bdb52449fc361783f1..021706d03909db9901caddbc6f1369ae
 +        }
 +        // Leaves end - bot support
 +
-+        final List<ServerPlayer> onlinePlayers = Lists.newArrayListWithExpectedSize(this.players.size() - 1);
++        final List<ServerPlayer> onlinePlayers = com.google.common.collect.Lists.newArrayListWithExpectedSize(this.players.size() - 1);
 +        for (int i = 0; i < this.players.size(); ++i) {
 +            ServerPlayer entityplayer1 = this.players.get(i);
 +

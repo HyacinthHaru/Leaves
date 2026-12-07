@@ -126,7 +126,7 @@ index 9be8e407b67a1bffe6a24f752b83a287d026d0ad..5f16f0cf2ac65a85b3424db54a190e65
 +    // Leaves end - old FindSpawnPosition
  }
 diff --git a/net/minecraft/world/entity/raid/Raider.java b/net/minecraft/world/entity/raid/Raider.java
-index 78cedfc4bc1587e84a25724a9d772b5fd022486f..a4a8d0cc8deb1a1490bd90c3f56ef74cb95e6056 100644
+index 78cedfc4bc1587e84a25724a9d772b5fd022486f..71c3752a325709107f9e10b1f73f83c81d781c3c 100644
 --- a/net/minecraft/world/entity/raid/Raider.java
 +++ b/net/minecraft/world/entity/raid/Raider.java
 @@ -129,6 +129,42 @@ public abstract class Raider extends PatrollingMonster {
@@ -159,7 +159,7 @@ index 78cedfc4bc1587e84a25724a9d772b5fd022486f..a4a8d0cc8deb1a1490bd90c3f56ef74c
 +                        --amp;
 +                    }
 +
-+                    amp = net.minecraft.util.Mth.clamp(amp, 0, 4);
++                    amp = Math.clamp(amp, 0, 4);
 +                    net.minecraft.world.effect.MobEffectInstance mobeffect1 = new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BAD_OMEN, 120000, amp, false, false, true);
 +
 +                    if (serverLevel.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.RAIDS)) {

@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -72,7 +74,7 @@ public class HopperCounter {
     private HopperCounter(DyeColor color) {
         this.startTick = -1;
         this.color = color;
-        this.coloredName = Component.text(color.getName(), TextColor.color(color.getTextColor()));
+        this.coloredName = Component.text(color.getName(), TextColor.color(CommonColors.TEXTURE_TINT_COLORS.pick(color)));
     }
 
     public void add(MinecraftServer server, ItemStack stack) {
@@ -286,7 +288,7 @@ public class HopperCounter {
         if (item instanceof DyeItem) {
             DyeColor dyeColor = item.components().get(DataComponents.DYE);
             if (dyeColor != null) {
-                return TextColor.color(appropriateColor(dyeColor.getMapColor().col));
+                return TextColor.color(appropriateColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(dyeColor).col));
             }
         }
 
@@ -302,9 +304,9 @@ public class HopperCounter {
 
         if (block != null) {
             if (block instanceof AbstractBannerBlock) {
-                return TextColor.color(appropriateColor(((AbstractBannerBlock) block).getColor().getMapColor().col));
+                return TextColor.color(appropriateColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(((AbstractBannerBlock) block).getColor()).col));
             } else if (block instanceof BeaconBeamBlock) {
-                return TextColor.color(appropriateColor(((BeaconBeamBlock) block).getColor().getMapColor().col));
+                return TextColor.color(appropriateColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(ColorCollection.VALUES.asList().get(CommonColors.TEXTURE_TINT_COLORS.asList().indexOf(((BeaconBeamBlock) block).getColor()))).col));
             }
             return TextColor.color(appropriateColor(block.defaultMapColor().col));
         }

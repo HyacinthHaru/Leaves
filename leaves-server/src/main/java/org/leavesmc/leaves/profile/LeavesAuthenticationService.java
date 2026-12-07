@@ -14,14 +14,14 @@ public class LeavesAuthenticationService extends PaperServicesDiscoveryService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(LeavesAuthenticationService.class);
 
-    public LeavesAuthenticationService(Proxy proxy, boolean servicesKeySetEnabled, Supplier<DiscoveryResponse> discoverySupplier) {
-        super(proxy, servicesKeySetEnabled, discoverySupplier);
+    public LeavesAuthenticationService(Proxy proxy, boolean servicesKeySetEnabled, Supplier<DiscoveryResponse> discoverySupplier, String clientVersion) {
+        super(proxy, servicesKeySetEnabled, discoverySupplier, clientVersion);
     }
 
-    public static LeavesAuthenticationService create(Proxy proxy) {
+    public static LeavesAuthenticationService create(Proxy proxy, String clientVersion) {
         final Environment environment = determineEnvironment();
         LOGGER.info("Environment: {}", environment);
-        return new LeavesAuthenticationService(proxy, true, createDiscoverySupplier(proxy, environment));
+        return new LeavesAuthenticationService(proxy, true, createDiscoverySupplier(proxy, environment, clientVersion), clientVersion);
     }
 
     @Override

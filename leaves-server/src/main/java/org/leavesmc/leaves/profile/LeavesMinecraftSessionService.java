@@ -37,7 +37,7 @@ public class LeavesMinecraftSessionService extends PaperMinecraftSessionService 
 
     protected LeavesMinecraftSessionService(ServicesKeySet keySet, Proxy proxy, PaperServicesDiscoveryService discoveryService) {
         super(keySet, proxy, discoveryService);
-        this.leavesClient = MinecraftClient.unauthenticated(proxy);
+        this.leavesClient = MinecraftClient.unauthenticated(proxy, discoveryService.getClientVersion());
     }
 
     private static List<URL> extraYggdrasilList = List.of();

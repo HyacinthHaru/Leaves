@@ -5,7 +5,7 @@ Subject: [PATCH] Shave snow layers
 
 
 diff --git a/net/minecraft/core/component/BlockTransformer.java b/net/minecraft/core/component/BlockTransformer.java
-index 947d330d4c22457d903bad7b308a203b96fc06bb..a17d14c0fbd54f8fc3a3da30dcd3b0b8df08ba38 100644
+index 947d330d4c22457d903bad7b308a203b96fc06bb..dcece0afd32f8ed2338a03ba227e31d3ba16f0b5 100644
 --- a/net/minecraft/core/component/BlockTransformer.java
 +++ b/net/minecraft/core/component/BlockTransformer.java
 @@ -73,6 +73,30 @@ public record BlockTransformer(List<BlockTransformer.BlockTransformData> transfo
@@ -26,7 +26,7 @@ index 947d330d4c22457d903bad7b308a203b96fc06bb..a17d14c0fbd54f8fc3a3da30dcd3b0b8
 +                level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, shavedBlockState));
 +
 +                Block.popResource(level, pos, new ItemStack(hasSilkTouch ? net.minecraft.world.item.Items.SNOW : net.minecraft.world.item.Items.SNOWBALL));
-+                level.playSound(player, pos, SoundEvents.SNOW_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
++                level.playSound(player, pos, net.minecraft.sounds.SoundEvents.SNOW.breakSound().orElseThrow(), SoundSource.BLOCKS, 1.0F, 1.0F);
 +
 +                if (player != null) {
 +                    tool.hurtAndBreak(1, player, context.getHand());

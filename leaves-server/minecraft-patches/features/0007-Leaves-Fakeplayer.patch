@@ -249,7 +249,7 @@ index 0087bf40be7e13639a32ce2328762f28c96333d9..b437548955b4f658b2d78cd171f547c6
              }
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 66eb559b81796271727fe9bc735f331b2f712358..5f2267bf8af379a39b9c4a2b0e5da5aa831b824c 100644
+index 66eb559b81796271727fe9bc735f331b2f712358..8368d2d6806355eb1bcb4159c600b7d1c71adb75 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -239,6 +239,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -264,7 +264,7 @@ index 66eb559b81796271727fe9bc735f331b2f712358..5f2267bf8af379a39b9c4a2b0e5da5aa
          this.chunkDataController = new ca.spottedleaf.moonrise.patches.chunk_system.io.datacontroller.ChunkDataController((ServerLevel)(Object)this, this.chunkTaskScheduler);
          // Paper end - rewrite chunk system
          this.getCraftServer().addWorld(this.getWorld()); // CraftBukkit
-+        this.realPlayers = Lists.newArrayList(); // Leaves - skip
++        this.realPlayers = com.google.common.collect.Lists.newArrayList(); // Leaves - skip
      }
  
      // Paper start

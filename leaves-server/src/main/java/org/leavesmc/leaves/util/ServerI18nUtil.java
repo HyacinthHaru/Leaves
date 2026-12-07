@@ -12,6 +12,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.StringDecomposer;
+import net.minecraft.util.Unit;
 import org.jetbrains.annotations.NotNull;
 import org.leavesmc.leaves.LeavesConfig;
 import org.leavesmc.leaves.config.GlobalConfigManager;
@@ -272,6 +273,7 @@ public class ServerI18nUtil {
             public @NotNull FormattedCharSequence getVisualOrder(@NotNull FormattedText text) {
                 return sink -> text.visit(
                         (style, content) -> StringDecomposer.iterateFormatted(content, style, sink) ? Optional.empty() : FormattedText.STOP_ITERATION,
+                        Unit.INSTANCE,
                         Style.EMPTY
                     )
                     .isPresent();

@@ -31,7 +31,7 @@ public record DisplaySyncPayload(
         Display.dispatchCodec().apply(codec -> new StreamCodec<RegistryFriendlyByteBuf, Display>() {
                 @Override
                 public void encode(@NotNull RegistryFriendlyByteBuf buf, @NotNull Display display) {
-                    RegistryFriendlyByteBuf tmpBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), buf.registryAccess());
+                    RegistryFriendlyByteBuf tmpBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), buf);
                     try {
                         codec.encode(tmpBuf, display);
                     } catch (Exception e) {
