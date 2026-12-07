@@ -32,10 +32,10 @@ index 8b7a15af1eb2cc0318e26d7199c8e684de63cd72..8fdde45e8a64cbeb29d062bd0ffdee53
          RegisteredListener[] listeners = handlers.getRegisteredListeners();
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftRegionAccessor.java b/src/main/java/org/bukkit/craftbukkit/CraftRegionAccessor.java
-index 4b02b66f7b6d3787cc5e90fb7d2fba0dc2d7b861..a0a8b84b83c06ff440f1fccd0b6556a115d59824 100644
+index ca305aa6ee8476c20cbc062afd59e8cee17584d2..622f7f39bdbf7136d01c95ec1b46336d067d48ad 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftRegionAccessor.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftRegionAccessor.java
-@@ -375,6 +375,7 @@ public abstract class CraftRegionAccessor implements RegionAccessor {
+@@ -294,6 +294,7 @@ public abstract class CraftRegionAccessor implements RegionAccessor {
      @SuppressWarnings("unchecked")
      public <T extends Entity> T addEntity(T entity) {
          Preconditions.checkArgument(!entity.isInWorld(), "Entity has already been added to a world");
@@ -44,10 +44,10 @@ index 4b02b66f7b6d3787cc5e90fb7d2fba0dc2d7b861..a0a8b84b83c06ff440f1fccd0b6556a1
          if (nmsEntity.level() != this.getHandle().getLevel()) {
              throw new IllegalArgumentException(entity + " wasn't created with this world, you must create the entity with the world you want to add it to.");
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index 70686fe07897fe75c6cb45617ca0ecc001ff827a..2193ec2f68ad510e0e40cfbc64212ede092ff3bc 100644
+index c898e942a3daa284c7d31c81f019e1dd46c91d9e..a39118582197a957ea40fdf853e63805df5f997f 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -306,6 +306,7 @@ public final class CraftServer implements Server {
+@@ -291,6 +291,7 @@ public final class CraftServer implements Server {
      private final io.papermc.paper.potion.PaperPotionBrewer potionBrewer;
      public final io.papermc.paper.SparksFly spark;
      private final ServerConfiguration serverConfig = new PaperServerConfiguration();
@@ -55,15 +55,15 @@ index 70686fe07897fe75c6cb45617ca0ecc001ff827a..2193ec2f68ad510e0e40cfbc64212ede
  
      // Paper start - Folia region threading API
      private final io.papermc.paper.threadedregions.scheduler.FallbackRegionScheduler regionizedScheduler = new io.papermc.paper.threadedregions.scheduler.FallbackRegionScheduler();
-@@ -482,6 +483,7 @@ public final class CraftServer implements Server {
+@@ -429,6 +430,7 @@ public final class CraftServer implements Server {
          datapackManager = new io.papermc.paper.datapack.PaperDatapackManager(console.getPackRepository()); // Paper
          this.spark = new io.papermc.paper.SparksFly(this); // Paper - spark
          org.leavesmc.leaves.protocol.core.LeavesProtocolManager.init(); // Leaves - protocol
 +        this.botManager = new org.leavesmc.leaves.entity.bot.CraftBotManager(); // Leaves
      }
  
-     public boolean getCommandBlockOverride(String command) {
-@@ -1341,7 +1343,7 @@ public final class CraftServer implements Server {
+     public void applyPaperConfiguration() {
+@@ -1247,7 +1249,7 @@ public final class CraftServer implements Server {
              return false;
          }
  
@@ -72,9 +72,9 @@ index 70686fe07897fe75c6cb45617ca0ecc001ff827a..2193ec2f68ad510e0e40cfbc64212ede
              return false;
          }
  
-@@ -2953,4 +2955,11 @@ public final class CraftServer implements Server {
-     public void allowPausing(final Plugin plugin, final boolean value) {
-         this.console.addPluginAllowingSleep(plugin.getName(), value);
+@@ -2872,4 +2874,11 @@ public final class CraftServer implements Server {
+     public String getContact() {
+         return this.console.statusContactDetails();
      }
 +
 +    // Leaves start - Bot API
@@ -85,10 +85,10 @@ index 70686fe07897fe75c6cb45617ca0ecc001ff827a..2193ec2f68ad510e0e40cfbc64212ede
 +    // Leaves end - Bot API
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c3f59c8ea 100644
+index 530e062171c4b3f67bca973ee98670c3e852d90b..4cfb2030e39e823e99c49a8e543a0d446cbaa034 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -248,7 +248,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -249,7 +249,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public int getPlayerCount() {
@@ -97,7 +97,7 @@ index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c
      }
  
      @Override
-@@ -1113,9 +1113,9 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1152,9 +1152,9 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public List<Player> getPlayers() {
@@ -109,7 +109,7 @@ index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c
              HumanEntity bukkitEntity = human.getBukkitEntity();
  
              if ((bukkitEntity != null) && (bukkitEntity instanceof Player)) {
-@@ -1608,7 +1608,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1650,7 +1650,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
      public void playSound(final net.kyori.adventure.sound.Sound sound) {
          org.spigotmc.AsyncCatcher.catchOp("play sound"); // Paper
          final long seed = sound.seed().orElseGet(this.world.getRandom()::nextLong);
@@ -118,7 +118,7 @@ index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c
              player.connection.send(io.papermc.paper.adventure.PaperAdventure.asSoundPacket(sound, player.getX(), player.getY(), player.getZ(), seed, null));
          }
      }
-@@ -1636,7 +1636,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1678,7 +1678,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
          org.spigotmc.AsyncCatcher.catchOp("play sound"); // Paper
          final long seed = sound.seed().orElseGet(this.getHandle().getRandom()::nextLong);
          if (emitter == net.kyori.adventure.sound.Sound.Emitter.self()) {
@@ -127,7 +127,7 @@ index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c
                  player.connection.send(io.papermc.paper.adventure.PaperAdventure.asSoundPacket(sound, player, seed, null));
              }
          } else if (emitter instanceof CraftEntity craftEntity) {
-@@ -1752,7 +1752,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1794,7 +1794,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
              Preconditions.checkArgument(particle.getDataType().isInstance(data), "data (%s) should be %s", data.getClass(), particle.getDataType());
          }
          this.getHandle().sendParticlesSource(
@@ -137,10 +137,10 @@ index a26249fbae41b8915ab8b3e876485213ab992599..6aeed69b7fdbf6f213a61c091d4f0d5c
              CraftParticle.createParticleParam(particle, data),
              force,
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 078083c88f336afd8bfe69c770c6d3ac486e826f..0df0970883af88090f80bd64e0f2a820f3aca1b5 100644
+index 53d93ded4ce448d833861c10f6d4a7b9700f6b54..41c5e3fc162a36d7cd01ce5e2c424e1a24cab381 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -128,6 +128,8 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -139,6 +139,8 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
              return new CraftHumanEntity(server, (net.minecraft.world.entity.player.Player) entity);
          }
  
@@ -150,10 +150,10 @@ index 078083c88f336afd8bfe69c770c6d3ac486e826f..0df0970883af88090f80bd64e0f2a820
          if (entity instanceof EnderDragonPart complexPart) {
              if (complexPart.parentMob instanceof EnderDragon) {
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 52b11c40b1f89bdc6f79ac81f968af45492ad56b..78d4aae3934abb5b8c0c4a95b95ca632f9d18ce2 100644
+index 6fc040a05951132c4f0ab99ea4d9d731352879ff..38a9d7a72d93a3f7a347802a748fc6f7c439d90c 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -1012,7 +1012,11 @@ public class CraftEventFactory {
+@@ -1020,7 +1020,11 @@ public class CraftEventFactory {
          event.setKeepInventory(keepInventory);
          event.setKeepLevel(victim.keepLevel); // SPIGOT-2222: pre-set keepLevel
          populateFields(victim, event); // Paper - make cancellable

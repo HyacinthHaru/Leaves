@@ -106,7 +106,7 @@ index 74ffdc823e66fc5ec027c4b7c462382bcbfe2be2..f38f8e5851ec65a8f3f98018d55de74e
      private static final String BUILD_DEV = "DEV";
  
 diff --git a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
-index 5f17c295e2158b93ed6f77012c0ac5507ac88284..9ab0adabc7bcf4fdfc9cf65371cfa3ee3244ab06 100644
+index d95dbf32879c71dfd6dafd04c8589bdf3a1f146b..f538440be5ce0cf6b4fb50ea71cddffc91bc2712 100644
 --- a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
 +++ b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
 @@ -45,7 +45,7 @@ public class PaperVersionCommand {
@@ -119,7 +119,7 @@ index 5f17c295e2158b93ed6f77012c0ac5507ac88284..9ab0adabc7bcf4fdfc9cf65371cfa3ee
  
      public static LiteralCommandNode<CommandSourceStack> create() {
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index aec0bd17d25a1e4ed635c731061bb8900d42be1a..73c2061335f92440ea982942646e076014ceb27c 100644
+index d74f51a232286033308ae3ced932232f07e730f2..69064ebe1e1843e23898827d87ec587fdb6a6198 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
 @@ -75,14 +75,14 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
@@ -131,7 +131,7 @@ index aec0bd17d25a1e4ed635c731061bb8900d42be1a..73c2061335f92440ea982942646e0760
                      logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
                      logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
-                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
+                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing watchdog.timeout-seconds in paper-global.yml but note that this will replace the crash with LARGE lag spikes");
 -                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Paper bug, please report this to https://github.com/PaperMC/Paper/issues");
 +                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Paper bug, please report this to https://github.com/LeavesMC/Leaves/issues"); // Leaves
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");

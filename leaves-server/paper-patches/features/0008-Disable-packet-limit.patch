@@ -5,10 +5,10 @@ Subject: [PATCH] Disable packet limit
 
 
 diff --git a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-index e296d8c9af98df09d040d37741cad5ef1c6da365..7a4a0d91b68beb09bde4b68c162bfa9548d8383d 100644
+index 9ac126b51a739782c76b77676c2a64f417bf1860..6c6befee09f742fba0aedc56dedaa82087cbfe88 100644
 --- a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
 +++ b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-@@ -260,7 +260,7 @@ public class GlobalConfiguration extends ConfigurationPart {
+@@ -464,7 +464,7 @@ public class GlobalConfiguration extends ConfigurationPart {
              }
  
              public boolean isEnabled() {
