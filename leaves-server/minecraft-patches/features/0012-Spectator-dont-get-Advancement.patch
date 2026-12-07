@@ -5,10 +5,10 @@ Subject: [PATCH] Spectator dont get Advancement
 
 
 diff --git a/net/minecraft/server/PlayerAdvancements.java b/net/minecraft/server/PlayerAdvancements.java
-index bb5052f1b6aecb1c39306ee60983b309bc336c74..237e33bfa572be251c56cffa121b71c5a04f8dfc 100644
+index 21c0a6c4bb1954b37fa3be2b15a95020db7583c1..6475085f0ea2be805aede33d8396facf4bb874c1 100644
 --- a/net/minecraft/server/PlayerAdvancements.java
 +++ b/net/minecraft/server/PlayerAdvancements.java
-@@ -172,6 +172,11 @@ public class PlayerAdvancements {
+@@ -171,6 +171,11 @@ public class PlayerAdvancements {
              return false;
          }
          // Leaves end - bot can't get advancement

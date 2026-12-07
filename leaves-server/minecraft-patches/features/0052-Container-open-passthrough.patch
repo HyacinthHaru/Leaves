@@ -5,10 +5,10 @@ Subject: [PATCH] Container open passthrough
 
 
 diff --git a/net/minecraft/world/entity/decoration/ItemFrame.java b/net/minecraft/world/entity/decoration/ItemFrame.java
-index bb8f83b544fba6e7d0db0ca59350e5c924752ffb..ab6e29aeae11ed7cbeeb7f65aba3be7b709a9a0f 100644
+index 9b39da8dee98cb1ecc1847320925d7fb8d9641ab..b657287c0a36babfe4513e94f9686017d7759cb1 100644
 --- a/net/minecraft/world/entity/decoration/ItemFrame.java
 +++ b/net/minecraft/world/entity/decoration/ItemFrame.java
-@@ -396,6 +396,16 @@ public class ItemFrame extends HangingEntity {
+@@ -381,6 +381,16 @@ public class ItemFrame extends HangingEntity {
          }
  
          if (!player.level().isClientSide()) {
@@ -26,7 +26,7 @@ index bb8f83b544fba6e7d0db0ca59350e5c924752ffb..ab6e29aeae11ed7cbeeb7f65aba3be7b
                  if (hasHeldItem && !this.isRemoved()) {
                      MapItemSavedData data = MapItem.getSavedData(itemStack, this.level());
 diff --git a/net/minecraft/world/level/block/SignBlock.java b/net/minecraft/world/level/block/SignBlock.java
-index d5bd562412ac6704554baa79ce894d120019c731..cf21a1f053b2bf8cd8e8f622e66b77559a9cb6a7 100644
+index e1d4ff596942b683f5301bdaedb39dc9eb982f4c..87978af71e8de749c7d0929e48c5c9f03bf7b759 100644
 --- a/net/minecraft/world/level/block/SignBlock.java
 +++ b/net/minecraft/world/level/block/SignBlock.java
 @@ -108,6 +108,18 @@ public abstract class SignBlock extends BaseEntityBlock implements SimpleWaterlo

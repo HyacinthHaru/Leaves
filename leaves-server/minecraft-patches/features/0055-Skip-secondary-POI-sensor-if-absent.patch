@@ -6,7 +6,7 @@ Subject: [PATCH] Skip secondary POI sensor if absent
 This patch is Powered by Gale(https://github.com/GaleMC/Gale)
 
 diff --git a/net/minecraft/world/entity/ai/sensing/SecondaryPoiSensor.java b/net/minecraft/world/entity/ai/sensing/SecondaryPoiSensor.java
-index 7d3e843c2d3c5e15b7bea7302d6118419d3a4957..36444f2423eb9e6ba5abbd78249c0591c45c298f 100644
+index 9b7b74935f494ba198eb1da55d12fa50935b372c..a6cb3813c89f565625ae784b5fd66550a5267a49 100644
 --- a/net/minecraft/world/entity/ai/sensing/SecondaryPoiSensor.java
 +++ b/net/minecraft/world/entity/ai/sensing/SecondaryPoiSensor.java
 @@ -22,6 +22,15 @@ public class SecondaryPoiSensor extends Sensor<Villager> {
@@ -24,4 +24,4 @@ index 7d3e843c2d3c5e15b7bea7302d6118419d3a4957..36444f2423eb9e6ba5abbd78249c0591
 +        // Leaves end - skip secondary POI sensor if absent
          ResourceKey<Level> dimensionType = level.dimension();
          BlockPos center = body.blockPosition();
-         List<GlobalPos> jobSites = Lists.newArrayList();
+         List<GlobalPos> jobSites = new ArrayList<>();

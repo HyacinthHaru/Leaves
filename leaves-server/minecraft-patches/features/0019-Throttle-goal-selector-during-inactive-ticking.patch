@@ -5,10 +5,10 @@ Subject: [PATCH] Throttle goal selector during inactive ticking
 
 
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 92ce15b22517bda5033e6377c76abaa6a9d68d03..9fc8b946bcd3c8e501f77385f0a1b816cc43d799 100644
+index 24be8389694e2b7a76a9eb539bb45d9efc900f4d..fa96c68f5f4bee0d4f5c08f1e927bf7216b27277 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -224,7 +224,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -226,7 +226,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
      public void inactiveTick() {
          super.inactiveTick();
          if (!this.aware) return; // Paper - Do not tick AI for inactive unaware mobs

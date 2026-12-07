@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Helvetica Volubi <suisuroru@blue-millennium.fun>
+Date: Thu, 12 Jun 2025 12:55:12 +0800
+Subject: [PATCH] Leaves I18n support
+
+
+diff --git a/net/minecraft/locale/Language.java b/net/minecraft/locale/Language.java
+index 9b1f559ae9ff7b7b19c54fb515abfdcb5e7f3718..f76c7ed2c1ec54f1e03c4587b0776155aa39a5b3 100644
+--- a/net/minecraft/locale/Language.java
++++ b/net/minecraft/locale/Language.java
+@@ -38,6 +38,7 @@ public abstract class Language {
+         Map<String, String> loadedData = new HashMap<>();
+         BiConsumer<String, String> output = loadedData::put;
+         parseTranslations(output, "/assets/minecraft/lang/en_us.json");
++        org.leavesmc.leaves.util.ServerI18nUtil.loadLeavesI18nDefault(output); // Leaves I18n
+         deprecatedInfo.applyToMap(loadedData);
+         final Map<String, String> storage = Map.copyOf(loadedData);
+         return new Language() {
+@@ -68,7 +69,7 @@ public abstract class Language {
+         };
+     }
+ 
+-    private static void parseTranslations(final BiConsumer<String, String> output, final String path) {
++    public static void parseTranslations(final BiConsumer<String, String> output, final String path) { // Leaves - private -> public
+         try (InputStream stream = Language.class.getResourceAsStream(path)) {
+             loadFromJson(stream, output);
+         } catch (IOException | JsonParseException e) {
+diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
+index 841cd7f412e2824d91f09684ca4210631b4c7ec4..c4259281647652a9ae5a5dd8ddaa92b8131b0fe9 100644
+--- a/net/minecraft/server/Main.java
++++ b/net/minecraft/server/Main.java
+@@ -158,6 +158,8 @@ public class Main {
+                 return;
+             }
+ 
++            org.leavesmc.leaves.util.ServerI18nUtil.preInit(); // Leaves I18n
++
+             // Paper start - Detect headless JRE
+             String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
+             if (awtException != null) {
+diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
+index f9f851e622dec328a6919347db319007f3992284..2144cd8b2750c80f229bbab91e1fff6b3645d507 100644
+--- a/net/minecraft/server/dedicated/DedicatedServer.java
++++ b/net/minecraft/server/dedicated/DedicatedServer.java
+@@ -255,6 +255,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+ 
+         org.leavesmc.leaves.LeavesConfig.init((java.io.File) options.valueOf("leaves-settings")); // Leaves - Server Config
+         this.getBotList().loadResumeBotInfo(); // Leaves - load resident bot info
++        org.leavesmc.leaves.util.ServerI18nUtil.init(); // Leaves I18n
+ 
+         com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
+         com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now

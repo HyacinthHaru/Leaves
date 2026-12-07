@@ -5,10 +5,10 @@ Subject: [PATCH] Add isShrink to EntityResurrectEvent
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index e5d532985637bd279b52d2dfc71e6e6d441be7e3..75ed07a11ecac2059ebb1bfff883c705e78f4d62 100644
+index 82f0f32a41fec92946b454435bb0da1512553d4b..fb3fac75cad20c997f5107717e7c5299b4b760b3 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1769,14 +1769,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1804,14 +1804,14 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
  
          final org.bukkit.inventory.EquipmentSlot handSlot = (usedHand != null) ? org.bukkit.craftbukkit.CraftEquipmentSlot.getHand(usedHand) : null;

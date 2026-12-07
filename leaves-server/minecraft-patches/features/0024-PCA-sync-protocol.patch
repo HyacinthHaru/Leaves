@@ -6,7 +6,7 @@ Subject: [PATCH] PCA sync protocol
 This patch is Powered by plusls-carpet-addition(https://github.com/plusls/plusls-carpet-addition)
 
 diff --git a/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java b/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
-index c91631e7544dd913e03e5c46d85f0250389d4082..cfc5d310bb3c8c13922bb6a5c2138650005ed5f1 100644
+index 42f8efae6def89c5a6842c5c528f8c0e6fc1ba03..b594e92adc4ba7e0e98c2240913244ba34b60a0b 100644
 --- a/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
 @@ -314,6 +314,11 @@ public class BeehiveBlockEntity extends BlockEntity {
@@ -34,12 +34,12 @@ index c91631e7544dd913e03e5c46d85f0250389d4082..cfc5d310bb3c8c13922bb6a5c2138650
  
      @Override
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 86f005e755f58f9f6a674a5065444fa08ae9ec08..8941fe049dd4b4ccc8b6695ce6a1dceab4678b13 100644
+index c094f53b72811eb20873944a5cedeb1ab24337ee..dfbb33c46063971c6bad17350a332781218a6741 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -200,6 +200,11 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
              if (changed) {
-                 entity.setCooldown(level.spigotConfig.hopperTransfer); // Spigot
+                 entity.setCooldown(level.paperConfig().tickRates.hopperTransfer); // Spigot
                  setChanged(level, pos, state);
 +                    // Leaves start - pca
 +                    if (org.leavesmc.leaves.LeavesConfig.protocol.pca.enable) {

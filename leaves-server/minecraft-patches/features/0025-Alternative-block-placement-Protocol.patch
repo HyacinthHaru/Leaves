@@ -9,10 +9,10 @@ MasaGadget(https://github.com/plusls/MasaGadget)
 litematica(https://github.com/maruohon/litematica)
 
 diff --git a/net/minecraft/world/item/BlockItem.java b/net/minecraft/world/item/BlockItem.java
-index 68f1e9483b93ef071877a4c99f4bd14e0d363145..6b9a6b1e0174ffab5e19cd5c8e9ebced6edda76b 100644
+index 464f0a955e2cc7f81001dac03c591ca413da5bea..ed0ebc63644ebbbac07f21648db5d4c149876e66 100644
 --- a/net/minecraft/world/item/BlockItem.java
 +++ b/net/minecraft/world/item/BlockItem.java
-@@ -142,7 +142,7 @@ public class BlockItem extends Item {
+@@ -147,7 +147,7 @@ public class BlockItem extends Item {
      }
  
      protected @Nullable BlockState getPlacementState(final BlockPlaceContext context) {
@@ -43,10 +43,10 @@ index bb352c44fa951367907ebe403c59f03f3c21786f..8a5404e79028e9f0bfdb5f1659922667
                      stateForPlacement = possibleState;
                      break;
 diff --git a/net/minecraft/world/level/block/Block.java b/net/minecraft/world/level/block/Block.java
-index 35eb733f51a133aee91ef8a2115fff7a3610741b..468cc201724b4fa15ec1b4fbe3126f45166b989e 100644
+index f25dc7433aaa2619583fab7749b9f7a53afcf5cc..5bd833f7f689404ff2917b0802e00a9920a88b5b 100644
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
-@@ -513,6 +513,33 @@ public class Block extends BlockBehaviour implements ItemLike {
+@@ -514,6 +514,33 @@ public class Block extends BlockBehaviour implements ItemLike {
      public void stepOn(final Level level, final BlockPos pos, final BlockState onState, final Entity entity) {
      }
  

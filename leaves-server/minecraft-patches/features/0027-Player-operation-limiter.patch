@@ -6,10 +6,10 @@ Subject: [PATCH] Player operation limiter
 This patch is Powered by plusls-carpet-addition(https://github.com/plusls/plusls-carpet-addition)
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 7154e48c0df1faec7d03247e6a51605f3e39ffcf..40f6c62ecef4745dc3c45204a2f237069f9a45a6 100644
+index f4902c694b3d1fe94fe0c4d53cc7511390999011..daab4af264aafe18fadd3bf2488535dcd9c042ef 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -446,6 +446,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -450,6 +450,10 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public boolean isRealPlayer; // Paper
      public com.destroystokyo.paper.event.entity.@Nullable PlayerNaturallySpawnCreaturesEvent playerNaturallySpawnedEvent; // Paper - PlayerNaturallySpawnCreaturesEvent
      public org.bukkit.event.player.PlayerQuitEvent.@Nullable QuitReason quitReason = null; // Paper - Add API for quit reason; there are a lot of changes to do if we change all methods leading to the event
@@ -20,7 +20,7 @@ index 7154e48c0df1faec7d03247e6a51605f3e39ffcf..40f6c62ecef4745dc3c45204a2f23706
  
      // Paper start - rewrite chunk system
      private ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader.PlayerChunkLoaderData chunkLoader;
-@@ -730,6 +734,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -777,6 +781,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          }
          // CraftBukkit end
          this.connection.tickClientLoadTimeout();
@@ -28,7 +28,7 @@ index 7154e48c0df1faec7d03247e6a51605f3e39ffcf..40f6c62ecef4745dc3c45204a2f23706
          this.gameMode.tick();
          this.wardenSpawnTracker.tick();
          if (this.damageCooldownTime > 0) {
-@@ -3203,4 +3208,31 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -3257,4 +3262,31 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          return (org.bukkit.craftbukkit.entity.CraftPlayer) super.getBukkitEntity();
      }
      // CraftBukkit end
@@ -61,10 +61,10 @@ index 7154e48c0df1faec7d03247e6a51605f3e39ffcf..40f6c62ecef4745dc3c45204a2f23706
 +    // Leaves end - player operation limiter
  }
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
-index a901aa6547c52643d11249c201688341e2961f01..68213b3ebfcefd32d28a45cf389598892d071af2 100644
+index 0ed50d2c0a90dbece83b6aded47f2d56723c9df8..b4a1c26a8adacce5f206c88d7660413d3b7ab1c1 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -350,6 +350,19 @@ public class ServerPlayerGameMode {
+@@ -352,6 +352,19 @@ public class ServerPlayerGameMode {
      }
  
      public void destroyAndAck(final BlockPos pos, final int sequence, final String exitId) {
@@ -85,10 +85,10 @@ index a901aa6547c52643d11249c201688341e2961f01..68213b3ebfcefd32d28a45cf38959889
              this.debugLogging(pos, true, sequence, exitId);
          } else {
 diff --git a/net/minecraft/world/item/BlockItem.java b/net/minecraft/world/item/BlockItem.java
-index 6b9a6b1e0174ffab5e19cd5c8e9ebced6edda76b..c14a2ba18a0bd648394e6a1c0da6c60c2eb7b2f5 100644
+index ed0ebc63644ebbbac07f21648db5d4c149876e66..6b17ab062cd2b04ea98dbf21297947f8f5f87196 100644
 --- a/net/minecraft/world/item/BlockItem.java
 +++ b/net/minecraft/world/item/BlockItem.java
-@@ -70,6 +70,20 @@ public class BlockItem extends Item {
+@@ -71,6 +71,20 @@ public class BlockItem extends Item {
  
          BlockState placementState = this.getPlacementState(updatedPlaceContext);
          final org.bukkit.block.BlockState previousState = org.bukkit.craftbukkit.block.CraftBlockStates.getBlockState(updatedPlaceContext.getLevel(), updatedPlaceContext.getClickedPos()); // Paper - Reset placed block on exception

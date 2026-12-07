@@ -94,7 +94,7 @@ index fde0a0e4b2a3b2bd4f2ac893703c70dd55b1ddc2..b783d481062e0a590eeb3224e0ec88fc
          this.bits = bits;
          this.values = values;
 diff --git a/net/minecraft/world/level/chunk/PalettedContainer.java b/net/minecraft/world/level/chunk/PalettedContainer.java
-index f49af3efc36d2448e006a721ea4f9a4518aea418..e632ef4b30aba823a136724f46a28833e5fe6744 100644
+index b55561ece7d848f543cf825e96e9972dda0099d8..2ee74cd1b5a5d65a92de4b48d0d4de5f0cced535 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainer.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainer.java
 @@ -23,6 +23,22 @@ import net.minecraft.util.ZeroBitStorage;
@@ -120,7 +120,7 @@ index f49af3efc36d2448e006a721ea4f9a4518aea418..e632ef4b30aba823a136724f46a28833
      private static final int MIN_PALETTE_BITS = 0;
      public volatile PalettedContainer.Data<T> data; // Paper - optimise collisions - public
      public final Strategy<T> strategy; // Paper - optimise chunk generation - public
-@@ -348,6 +364,45 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -400,6 +416,45 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
          // Paper start - optimise PalettedContainer packing
          this.acquire();
  
@@ -166,7 +166,7 @@ index f49af3efc36d2448e006a721ea4f9a4518aea418..e632ef4b30aba823a136724f46a28833
          try {
              final PalettedContainer.Data<T> data = this.data;
  
-@@ -476,13 +531,37 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -537,13 +592,37 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
  
      @Override
      public void count(final PalettedContainer.CountConsumer<T> output) {

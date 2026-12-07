@@ -6,10 +6,10 @@ Subject: [PATCH] Syncmatica Protocol
 This patch is Powered by Syncmatica(https://github.com/End-Tech/syncmatica)
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index a11430e6a5348953c57b700fdfa84d1acc4eb94f..39e85a431affc9ddce2e0c9ce7400aac5d025c45 100644
+index b9830cd9043ef1aa94eb3bf6c9cc459ead7ae830..2bda107b1a30443b559023f6a3192512b8f2f4b1 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -349,9 +349,12 @@ public class ServerGamePacketListenerImpl
+@@ -351,9 +351,12 @@ public class ServerGamePacketListenerImpl
          this.chatMessageChain = new FutureChain(server.chatExecutor); // CraftBukkit - async chat
          this.commandSuggestionsProvider = new ServerCommandSuggestionsProvider(player);
          this.tickEndEvent = new io.papermc.paper.event.packet.ClientTickEndEvent(player.getBukkitEntity()); // Paper - add client tick end event

@@ -5,10 +5,10 @@ Subject: [PATCH] Bedrock break list
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index dd55fd2b04f10ce109ad45ab719055b0e6709ddf..54d71e63cc3a0e9139e015224b4f5530dca380d5 100644
+index 07008ef430c146129ad60abe3f9f26f01a8b6dc7..dff502f71f34d38ee74355e0760ce7fc4e4dbb83 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1843,6 +1843,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1853,6 +1853,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
          org.leavesmc.leaves.protocol.core.LeavesProtocolManager.handleTick(this.tickCount); // Leaves - protocol
  
@@ -18,7 +18,7 @@ index dd55fd2b04f10ce109ad45ab719055b0e6709ddf..54d71e63cc3a0e9139e015224b4f5530
              tickable.run();
          }
 diff --git a/net/minecraft/server/ServerScoreboard.java b/net/minecraft/server/ServerScoreboard.java
-index 3c1d3c873e857a16ed33dcd77ab937017256776c..4856a2b24e708084da2809df87859fd9c07f0a6b 100644
+index 6b78bea980a152e75d8d599a9ba32c347a094a7c..e2a7d3c8c36ba7d13da554f154661dd37906fcb0 100644
 --- a/net/minecraft/server/ServerScoreboard.java
 +++ b/net/minecraft/server/ServerScoreboard.java
 @@ -167,6 +167,7 @@ public class ServerScoreboard extends Scoreboard {
@@ -38,7 +38,7 @@ index 3c1d3c873e857a16ed33dcd77ab937017256776c..4856a2b24e708084da2809df87859fd9
              this.stopTrackingObjective(objective);
          }
 diff --git a/net/minecraft/world/level/block/piston/PistonBaseBlock.java b/net/minecraft/world/level/block/piston/PistonBaseBlock.java
-index 92afbd653c6aaff973110d24357f68140e75d418..e820e0075ffc519d167e940d0ceab392140a0e25 100644
+index 5c950a49804639f40dd5f544be3b79d9e9f42625..066758553ea1967576383a8922cccee18f778400 100644
 --- a/net/minecraft/world/level/block/piston/PistonBaseBlock.java
 +++ b/net/minecraft/world/level/block/piston/PistonBaseBlock.java
 @@ -64,6 +64,11 @@ public class PistonBaseBlock extends DirectionalBlock {

@@ -65,33 +65,33 @@ index 0a3cffd6346b0a27078efb5083e42d1d68421342..ce8a32a970a7df574a5edc07367f512b
      }
  }
 diff --git a/net/minecraft/network/protocol/status/ServerStatus.java b/net/minecraft/network/protocol/status/ServerStatus.java
-index 5eb7d46bf0d84720662125711fa7b544e9299446..d0c9d71b6bb05ae6d5b463f4d0847a75205b6c0c 100644
+index fffb0a9d8c55c861910883fa0fde2f3c753d639a..76532d28dae7052acff2623808f0592924f4a954 100644
 --- a/net/minecraft/network/protocol/status/ServerStatus.java
 +++ b/net/minecraft/network/protocol/status/ServerStatus.java
-@@ -19,7 +19,8 @@ public record ServerStatus(
-     Optional<ServerStatus.Players> players,
+@@ -20,7 +20,8 @@ public record ServerStatus(
      Optional<ServerStatus.Version> version,
      Optional<ServerStatus.Favicon> favicon,
--    boolean enforcesSecureChat
-+    boolean enforcesSecureChat, // Leaves - no chat sign
+     boolean enforcesSecureChat,
+-    Optional<String> contact
++    Optional<String> contact, // Leaves - no chat sign
 +    boolean preventsChatReports // Leaves - no chat sign
  ) {
      public static final Codec<ServerStatus> CODEC = RecordCodecBuilder.create(
          i -> i.group(
-@@ -27,11 +28,18 @@ public record ServerStatus(
-                 ServerStatus.Players.CODEC.lenientOptionalFieldOf("players").forGetter(ServerStatus::players),
+@@ -29,11 +30,18 @@ public record ServerStatus(
                  ServerStatus.Version.CODEC.lenientOptionalFieldOf("version").forGetter(ServerStatus::version),
                  ServerStatus.Favicon.CODEC.lenientOptionalFieldOf("favicon").forGetter(ServerStatus::favicon),
--                Codec.BOOL.lenientOptionalFieldOf("enforcesSecureChat", false).forGetter(ServerStatus::enforcesSecureChat)
-+                Codec.BOOL.lenientOptionalFieldOf("enforcesSecureChat", false).forGetter(ServerStatus::enforcesSecureChat), // Leaves - no chat sign
+                 Codec.BOOL.lenientOptionalFieldOf("enforcesSecureChat", false).forGetter(ServerStatus::enforcesSecureChat),
+-                Codec.STRING.lenientOptionalFieldOf("contact").forGetter(ServerStatus::contact)
++                Codec.STRING.lenientOptionalFieldOf("contact").forGetter(ServerStatus::contact), // Leaves - no chat sign
 +                Codec.BOOL.lenientOptionalFieldOf("preventsChatReports", false).forGetter(ServerStatus::preventsChatReports) // Leaves - no chat sign
              )
              .apply(i, ServerStatus::new)
      );
  
 +    // Leaves start - no chat sign
-+    public ServerStatus(final Component description, final Optional<ServerStatus.Players> players, final Optional<ServerStatus.Version> version, final Optional<ServerStatus.Favicon> favicon, final boolean enforcesSecureChat) {
-+        this(description, players, version, favicon, enforcesSecureChat, org.leavesmc.leaves.LeavesConfig.mics.noChatSign);
++    public ServerStatus(final Component description, final Optional<ServerStatus.Players> players, final Optional<ServerStatus.Version> version, final Optional<ServerStatus.Favicon> favicon, final boolean enforcesSecureChat, final Optional<String> contact) {
++        this(description, players, version, favicon, enforcesSecureChat, contact, org.leavesmc.leaves.LeavesConfig.mics.noChatSign);
 +    }
 +    // Leaves end - no chat sign
 +
@@ -99,10 +99,10 @@ index 5eb7d46bf0d84720662125711fa7b544e9299446..d0c9d71b6bb05ae6d5b463f4d0847a75
          private static final String PREFIX = "data:image/png;base64,";
          public static final Codec<ServerStatus.Favicon> CODEC = Codec.STRING.comapFlatMap(string -> {
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 3408c65183c3d188a0b05bc2b8680a8a7ba72229..791a7d2632e41c62c8e3fc8bde2f4f631f0672d4 100644
+index cd151ec179e91ae68f72aace5bcd1e23a30498c3..f9f851e622dec328a6919347db319007f3992284 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -773,7 +773,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -781,7 +781,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          // Paper start - Add setting for proxy online mode status
          return properties.enforceSecureProfile
              && io.papermc.paper.configuration.GlobalConfiguration.get().proxies.isProxyOnlineMode()
@@ -112,10 +112,10 @@ index 3408c65183c3d188a0b05bc2b8680a8a7ba72229..791a7d2632e41c62c8e3fc8bde2f4f63
      }
  
 diff --git a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-index 5c0073b9d7759877ad28b5ebbb32ac33db37a67c..e1148e6d5f0e7862af9208f679ade391f54ae01a 100644
+index 591be71c2c5b05f8d5edbbe05e01e1de23669d31..1dcfd600b18efe8c7e33b81f40ceae68374fabb7 100644
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-@@ -316,10 +316,25 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -337,10 +337,25 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
      }
  
      public void send(final Packet<?> packet) {
@@ -144,10 +144,10 @@ index 5c0073b9d7759877ad28b5ebbb32ac33db37a67c..e1148e6d5f0e7862af9208f679ade391
          if (packet == null) {
              return;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index e86082acbd769134785a1a63300ce9d0088408b4..4472fd1b6f65f43d274caa717a0dd3240b94213e 100644
+index a7e73d99ae4c4e47628dc511c9eef0f5a9574a0b..5b8a2715e3c47e64026f02a6e6077b7d769c8693 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
-@@ -1194,7 +1194,7 @@ public abstract class PlayerList {
+@@ -1204,7 +1204,7 @@ public abstract class PlayerList {
      }
  
      public boolean verifyChatTrusted(final PlayerChatMessage message) {

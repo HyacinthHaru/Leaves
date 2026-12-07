@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MC_XiaoHei <xor7xiaohei@gmail.com>
+Date: Fri, 4 Jul 2025 09:11:46 +0800
+Subject: [PATCH] Old projectile explosion behavior
+
+
+diff --git a/net/minecraft/world/level/ServerExplosion.java b/net/minecraft/world/level/ServerExplosion.java
+index a2d3c021a71781fec708b0a4c8762ff2e63aa2c2..414d1eac0b7e8e081aebdbd6333b74f07a588732 100644
+--- a/net/minecraft/world/level/ServerExplosion.java
++++ b/net/minecraft/world/level/ServerExplosion.java
+@@ -536,10 +536,10 @@ public class ServerExplosion implements Explosion {
+                             if (entity.getControllingPassengerOrSelf() instanceof ServerPlayer serverPlayer) {
+                                 serverPlayer.connection.send(new ClientboundAddEntityMotionPacket(entity.getId(), knockback));
+                                 if (entity.canSimulateMovement()) {
+-                                    entity.pushFromExplosion(knockback);
++                                    if (org.leavesmc.leaves.LeavesConfig.modify.oldMC.oldProjectileExplosionBehavior) entity.setDeltaMovement(entity.getDeltaMovement().add(knockback)); else entity.pushFromExplosion(knockback); // Leaves - old projectile explosion behavior
+                                 }
+                             } else {
+-                                entity.pushFromExplosion(knockback);
++                                if (org.leavesmc.leaves.LeavesConfig.modify.oldMC.oldProjectileExplosionBehavior) entity.setDeltaMovement(entity.getDeltaMovement().add(knockback)); else entity.pushFromExplosion(knockback); // Leaves - old projectile explosion behavior
+                             }
+                         }
+ 

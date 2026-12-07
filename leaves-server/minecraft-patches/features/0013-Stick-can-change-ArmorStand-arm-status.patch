@@ -5,10 +5,10 @@ Subject: [PATCH] Stick can change ArmorStand arm status
 
 
 diff --git a/net/minecraft/world/entity/decoration/ArmorStand.java b/net/minecraft/world/entity/decoration/ArmorStand.java
-index 9e4293c6df1851a852423b469577388d2254e169..c9921927ec5f606e7b9537086249e1bfd3efb4ec 100644
+index 6d75e08a410f7e876722a0a0225c7e814631b47f..71735ae6779a54dbfcc907f825d202870ccb0a13 100644
 --- a/net/minecraft/world/entity/decoration/ArmorStand.java
 +++ b/net/minecraft/world/entity/decoration/ArmorStand.java
-@@ -237,6 +237,13 @@ public class ArmorStand extends LivingEntity {
+@@ -238,6 +238,13 @@ public class ArmorStand extends LivingEntity {
                  return InteractionResult.SUCCESS_SERVER;
              }
          } else {

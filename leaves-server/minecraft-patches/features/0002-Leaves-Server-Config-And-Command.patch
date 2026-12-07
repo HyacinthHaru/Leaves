@@ -5,10 +5,10 @@ Subject: [PATCH] Leaves Server Config And Command
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 211e78b603ab3c572abfa7f8a5785606550b4b0e..8515b302ea57f5ef197edcda3223c586c14b60d2 100644
+index ae829bba5bd78da40c439bafd7e3167f6e399ff0..79375f1a30bc07717123f61825b2a59931a1f08d 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2302,6 +2302,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2319,6 +2319,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              )
              .thenAcceptAsync(newResources -> {
                  io.papermc.paper.command.brigadier.PaperBrigadier.moveBukkitCommands(this.resources.managers().getCommands(), newResources.managers().getCommands()); // Paper
@@ -17,10 +17,10 @@ index 211e78b603ab3c572abfa7f8a5785606550b4b0e..8515b302ea57f5ef197edcda3223c586
                  this.resources = newResources;
                  this.packRepository.setSelected(packsToEnable, false); // Paper - add pendingReload flag to determine required pack loading - false as this is *after* a reload (see above)
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 68675926ee85f738b3693a76fc29b80b80c717ed..2453556c09b9256028c63000504eb34a105124a8 100644
+index cf8c0249b89147d49f887b0659ec2229b66fe1c4..7cf34fc7ed2a9685cb25fc09f1916a36718ee687 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -249,6 +249,9 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -251,6 +251,9 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          consoleThread.start(); // Paper - Enhance console tab completions for brigadier commands; start console thread after MinecraftServer.console & PaperConfig are initialized
          io.papermc.paper.command.PaperCommands.registerCommands(this); // Paper - setup /paper command
          this.server.spark.registerCommandBeforePlugins(this.server); // Paper - spark

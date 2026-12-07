@@ -5,10 +5,10 @@ Subject: [PATCH] Shave snow layers
 
 
 diff --git a/net/minecraft/core/component/BlockTransformer.java b/net/minecraft/core/component/BlockTransformer.java
-index 90cc5370be87f4f9d1d52e997f79d6d8f6232647..725d818b2c6765aef80ce9d0b383d5e51e503ea9 100644
+index 947d330d4c22457d903bad7b308a203b96fc06bb..a17d14c0fbd54f8fc3a3da30dcd3b0b8df08ba38 100644
 --- a/net/minecraft/core/component/BlockTransformer.java
 +++ b/net/minecraft/core/component/BlockTransformer.java
-@@ -59,6 +59,30 @@ public record BlockTransformer(List<BlockTransformer.BlockTransformData> transfo
+@@ -73,6 +73,30 @@ public record BlockTransformer(List<BlockTransformer.BlockTransformData> transfo
  
          BlockPos pos = context.getClickedPos();
          Level level = context.getLevel();

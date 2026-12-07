@@ -17,10 +17,10 @@ index b867f52d98f127269864775dbeb2481cbbd07a26..af6a047a4449a82f6945a7059f501b55
              ? Blocks.AIR.defaultBlockState()
              : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
 diff --git a/net/minecraft/world/level/block/RedstoneWireBlock.java b/net/minecraft/world/level/block/RedstoneWireBlock.java
-index ede64a0afbcdc41e60c3f2f5917c89f09b888433..1fbf94c158610ec3482c3205e279cabfbf58b503 100644
+index d9e134ddfb5c8f7443ebcb6e82d165b658a37a3e..74dc864e755ee973c8e3baf2aadf18dc589f82c6 100644
 --- a/net/minecraft/world/level/block/RedstoneWireBlock.java
 +++ b/net/minecraft/world/level/block/RedstoneWireBlock.java
-@@ -172,7 +172,7 @@ public class RedstoneWireBlock extends Block {
+@@ -169,7 +169,7 @@ public class RedstoneWireBlock extends Block {
          final RandomSource random
      ) {
          if (directionToNeighbour == Direction.DOWN) {
@@ -29,7 +29,7 @@ index ede64a0afbcdc41e60c3f2f5917c89f09b888433..1fbf94c158610ec3482c3205e279cabf
          }
  
          if (directionToNeighbour == Direction.UP) {
-@@ -235,7 +235,7 @@ public class RedstoneWireBlock extends Block {
+@@ -232,7 +232,7 @@ public class RedstoneWireBlock extends Block {
          BlockPos relativePos = pos.relative(direction);
          BlockState relativeState = level.getBlockState(relativePos);
          if (canConnectUp) {

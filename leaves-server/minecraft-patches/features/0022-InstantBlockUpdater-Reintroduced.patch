@@ -6,11 +6,11 @@ Subject: [PATCH] InstantBlockUpdater Reintroduced
 This patch is Powered by Carpet-TIS-Addition(https://github.com/plusls/Carpet-TIS-Addition)
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index f33bed6dbaf6e63f1bc2c9d1bdc0aec89f0faf86..0ad28a5314b3635fa5e3712aa363df3162ffd315 100644
+index c2b823b493a5429284997742881012a03a69c027..2dcbba2d1042fdc7aeafc09618e88921ea21a14a 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -946,12 +946,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
-         // Paper - rewrite chunk system
+@@ -947,12 +947,13 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+         this.getChunkSource().chunkMap.sendEntityChanges();
          profiler.pop();
          profiler.push("debugSynchronizers");
 -        if (this.debugSynchronizers.hasAnySubscriberFor(DebugSubscriptions.NEIGHBOR_UPDATES)) {
@@ -30,22 +30,22 @@ index f33bed6dbaf6e63f1bc2c9d1bdc0aec89f0faf86..0ad28a5314b3635fa5e3712aa363df31
          this.debugSynchronizers.tick(this.server.debugSubscribers());
          profiler.pop();
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 21878bd770f6c0bc10dd0a67be5bd94d7e16f741..3c7100e4b40e0f4d2a8ba0d98fdb5ce6309ead0a 100644
+index a025afc68c447d114774b3b50625863f23532d0a..a28deff10bb8391d427df0f3e5754533fd5f8f07 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -118,7 +118,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -117,7 +117,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          .add(new ExplosionParticleInfo(ParticleTypes.SMOKE, 1.0F, 1.0F))
          .build();
-     public final List<TickingBlockEntity> blockEntityTickers = Lists.newArrayList();
+     public final List<TickingBlockEntity> blockEntityTickers = new ArrayList<>();
 -    protected final CollectingNeighborUpdater neighborUpdater;
 +    protected final net.minecraft.world.level.redstone.NeighborUpdater neighborUpdater; // Leaves - instantBlockUpdaterReintroduced
-     private final List<TickingBlockEntity> pendingBlockEntityTickers = Lists.newArrayList();
+     private final List<TickingBlockEntity> pendingBlockEntityTickers = new ArrayList<>();
      private boolean tickingBlockEntities;
      protected final Thread thread;
-@@ -867,7 +867,13 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -854,7 +854,13 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+         this.dimension = dimension;
+         this.isClientSide = isClientSide;
          this.thread = Thread.currentThread();
-         this.biomeManager = new BiomeManager(this, biomeZoomSeed);
-         this.isDebug = isDebug;
 -        this.neighborUpdater = new CollectingNeighborUpdater(this, maxChainedNeighborUpdates);
 +        // Leaves start - instantBlockUpdaterReintroduced
 +        if (org.leavesmc.leaves.LeavesConfig.modify.oldMC.updater.instantBlockUpdaterReintroduced) {

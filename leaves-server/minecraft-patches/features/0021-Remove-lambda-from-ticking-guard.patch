@@ -6,10 +6,10 @@ Subject: [PATCH] Remove lambda from ticking guard
 This patch is Powered by Pufferfish(https://github.com/pufferfish-gg/Pufferfish)
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 5ec6d0c64b843ac14626cc277a63913c0cf64850..7383cf70bbdc7ed00d56adaea63743545250da06 100644
+index 5f2267bf8af379a39b9c4a2b0e5da5aa831b824c..c2b823b493a5429284997742881012a03a69c027 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -910,7 +910,24 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -909,7 +909,24 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
                                      }
  
                                      profiler.push("tick");

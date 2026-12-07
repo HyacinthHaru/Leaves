@@ -5,10 +5,10 @@ Subject: [PATCH] Configurable vanilla random
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 7cfdc5472dc136953307ab112ed2304420fdfe75..bf4c7e838c0d88583387e943ff69e355c0c71a19 100644
+index 88460642df4abaaa284531b4506b11204ae8a624..726eb5213f235ce831fc74cd0542cac7021ad6a6 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -301,7 +301,7 @@ public abstract class Entity
+@@ -297,7 +297,7 @@ public abstract class Entity
      public double yOld;
      public double zOld;
      public boolean noPhysics;
@@ -16,9 +16,9 @@ index 7cfdc5472dc136953307ab112ed2304420fdfe75..bf4c7e838c0d88583387e943ff69e355
 +    public final RandomSource random = org.leavesmc.leaves.LeavesConfig.modify.useVanillaRandom ? RandomSource.create() : SHARED_RANDOM; // Paper - Share random for entities to make them more random // Leaves - configurable vanilla random
      public int tickCount;
      private int remainingFireTicks;
-     private final EntityFluidInteraction fluidInteraction = new EntityFluidInteraction(FLUIDS_WITH_CURRENT);
+     protected final EntityFluidInteraction fluidInteraction = new EntityFluidInteraction();
 diff --git a/net/minecraft/world/entity/animal/squid/Squid.java b/net/minecraft/world/entity/animal/squid/Squid.java
-index 8b1d8462ae27dad466ee1d0e6130035907856979..3e21811f708c63957202ba238ce846c7d182e4ca 100644
+index 3d5a88d2888df6c173954738322dc900db4d154d..7b05e1b5f0a2bad9de2ab68ede98f7b08e985fc3 100644
 --- a/net/minecraft/world/entity/animal/squid/Squid.java
 +++ b/net/minecraft/world/entity/animal/squid/Squid.java
 @@ -52,6 +52,7 @@ public class Squid extends AgeableWaterCreature {
@@ -30,7 +30,7 @@ index 8b1d8462ae27dad466ee1d0e6130035907856979..3e21811f708c63957202ba238ce846c7
      }
  
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 634609d73200970b3755dacc9b81e2c889c6784f..2940e5b74b1ad77c7d5b3bc2c4435a69244ebdc3 100644
+index f6735bfd25eaf5d0aced1bae1fcf0afbcebcba41..d529f66ee9110025e29cfb469775b288c8682d6b 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
 @@ -66,7 +66,13 @@ public class ItemEntity extends Entity implements TraceableEntity {
@@ -49,10 +49,10 @@ index 634609d73200970b3755dacc9b81e2c889c6784f..2940e5b74b1ad77c7d5b3bc2c4435a69
  
      public ItemEntity(
 diff --git a/net/minecraft/world/entity/item/PrimedTnt.java b/net/minecraft/world/entity/item/PrimedTnt.java
-index c44e02c9151e03ae3f53b0ef113d1b54eb2bae55..d0eb02d5b6663972105a78f339faeb47f41ec35c 100644
+index 4c3c26552450124747eb93687f1d652e560566cb..bbce0e75ace93cefe1d8881bb8eb6660cc81ac80 100644
 --- a/net/minecraft/world/entity/item/PrimedTnt.java
 +++ b/net/minecraft/world/entity/item/PrimedTnt.java
-@@ -73,7 +73,7 @@ public class PrimedTnt extends Entity implements TraceableEntity {
+@@ -72,7 +72,7 @@ public class PrimedTnt extends Entity implements TraceableEntity {
      public PrimedTnt(final Level level, final double x, final double y, final double z, final @Nullable LivingEntity owner) {
          this(EntityTypes.TNT, level);
          this.setPos(x, y, z);

@@ -6,10 +6,10 @@ Subject: [PATCH] Jade Protocol
 This patch is Powered by Jade(https://github.com/Snownee/Jade)
 
 diff --git a/net/minecraft/world/entity/animal/armadillo/Armadillo.java b/net/minecraft/world/entity/animal/armadillo/Armadillo.java
-index 41fd33b6d70eacd987862915b10e9b559867f44d..ccfd8993a64d279be9f4339a03cda717d1a5987e 100644
+index d54b225b5650e5482015121bc958907be05ac0dd..af09937b65e3b3aedecdb56544974a36320e0bd7 100644
 --- a/net/minecraft/world/entity/animal/armadillo/Armadillo.java
 +++ b/net/minecraft/world/entity/animal/armadillo/Armadillo.java
-@@ -75,7 +75,7 @@ public class Armadillo extends Animal {
+@@ -73,7 +73,7 @@ public class Armadillo extends Animal {
      public final AnimationState rollOutAnimationState = new AnimationState();
      public final AnimationState rollUpAnimationState = new AnimationState();
      public final AnimationState peekAnimationState = new AnimationState();
@@ -32,7 +32,7 @@ index 296cae1d5f5a3a054949ee03e2a2552bfeae4682..97c49875269dd52c6a4692940b122f1d
      }
  
 diff --git a/net/minecraft/world/level/storage/loot/LootPool.java b/net/minecraft/world/level/storage/loot/LootPool.java
-index 475e00df0cbbeb2dcd682ad03ad42320d89c762b..c79c39b01b3cbfc6b9b7d2c000182cc16d11cee9 100644
+index 06f76ac5b4eca9a940e588b8bd498aa3cabc8d37..56fa9131eb2263a2b9f308bdb65addf33eeeb13b 100644
 --- a/net/minecraft/world/level/storage/loot/LootPool.java
 +++ b/net/minecraft/world/level/storage/loot/LootPool.java
 @@ -37,7 +37,7 @@ public class LootPool implements Validatable {
@@ -45,7 +45,7 @@ index 475e00df0cbbeb2dcd682ad03ad42320d89c762b..c79c39b01b3cbfc6b9b7d2c000182cc1
      private final Optional<Holder<LootItemFunction>> modifier;
      private final Holder<ContextIntProvider> rolls;
 diff --git a/net/minecraft/world/level/storage/loot/LootTable.java b/net/minecraft/world/level/storage/loot/LootTable.java
-index 10c384c5c828115f361f6e3b2c4114ba167a027f..3498420b6406c236fa011be83a86b909d0ec7de8 100644
+index 907f6482e834ba9b05f80fd1d8cd1111f75da2cf..9b319c91594562539ac43d64521294d1797403a4 100644
 --- a/net/minecraft/world/level/storage/loot/LootTable.java
 +++ b/net/minecraft/world/level/storage/loot/LootTable.java
 @@ -50,7 +50,7 @@ public class LootTable implements Validatable {
@@ -58,7 +58,7 @@ index 10c384c5c828115f361f6e3b2c4114ba167a027f..3498420b6406c236fa011be83a86b909
      public org.bukkit.craftbukkit.CraftLootTable craftLootTable; // CraftBukkit
  
 diff --git a/net/minecraft/world/level/storage/loot/entries/CompositeEntryBase.java b/net/minecraft/world/level/storage/loot/entries/CompositeEntryBase.java
-index 898b0d1238296bbd325059fac21b322085f2804b..457e607645a8a4b0d94be20714713b1c94aec27d 100644
+index 63f58630228328fb4bd08c4444cef053d02fc94c..c0edd8108a92f245cdfad0b1d29668d9af60511c 100644
 --- a/net/minecraft/world/level/storage/loot/entries/CompositeEntryBase.java
 +++ b/net/minecraft/world/level/storage/loot/entries/CompositeEntryBase.java
 @@ -21,7 +21,7 @@ public abstract class CompositeEntryBase extends LootPoolEntryContainer {
@@ -71,7 +71,7 @@ index 898b0d1238296bbd325059fac21b322085f2804b..457e607645a8a4b0d94be20714713b1c
  
      protected CompositeEntryBase(
 diff --git a/net/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer.java b/net/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer.java
-index 08a00034b3b3b26638cd18fe28d3ecbc78bbc4f2..18721bbda9622353d6bb0beada9b1b623cc9c374 100644
+index 9abc2a699b07d68b2509f9be342ffb2eb5ed6a13..5d4cc9d7f8646eb87cdbf7d383a32db453f296c4 100644
 --- a/net/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer.java
 +++ b/net/minecraft/world/level/storage/loot/entries/LootPoolEntryContainer.java
 @@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
@@ -97,7 +97,7 @@ index dbd606f430ec8e33b1b30f4d3ecc65c2d3313782..30b0ff5354b3186fd350e76688ee316b
      private NestedLootTable(
          final HolderSet<LootTable> value,
 diff --git a/net/minecraft/world/level/storage/loot/predicates/CompositeLootItemCondition.java b/net/minecraft/world/level/storage/loot/predicates/CompositeLootItemCondition.java
-index 4999efdbf7972590d6f783ee455605bb91735a10..70f959309d28a326271b6300b3a08373ccd1f994 100644
+index 899cbb303ffb06a086d3459d09d1d24b8e3e9174..52b6381e857061d0feb521ce458f7cdada6e33dd 100644
 --- a/net/minecraft/world/level/storage/loot/predicates/CompositeLootItemCondition.java
 +++ b/net/minecraft/world/level/storage/loot/predicates/CompositeLootItemCondition.java
 @@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.loot.Validatable;

@@ -18,10 +18,10 @@ index ed5a5fb38bfe8fb9216c7eab00b833485c4bbade..fc45703525901d700c98b5ad0c6eb10b
      ) {
          for (int x = 0; x < this.width; x++) {
 diff --git a/net/minecraft/world/level/dimension/end/EnderDragonFight.java b/net/minecraft/world/level/dimension/end/EnderDragonFight.java
-index 6061f047f023919bf7e12ed9385798af5b62dced..914739bf10784529ffb2e08bd057efa537982460 100644
+index 06657e723cb734bb60a3c67d6da8818fe7887203..57689fce160abd09577f61ac6cc1b7cded740ce1 100644
 --- a/net/minecraft/world/level/dimension/end/EnderDragonFight.java
 +++ b/net/minecraft/world/level/dimension/end/EnderDragonFight.java
-@@ -316,7 +316,68 @@ public class EnderDragonFight extends SavedData {
+@@ -317,7 +317,68 @@ public class EnderDragonFight extends SavedData {
          return false;
      }
  
@@ -90,7 +90,7 @@ index 6061f047f023919bf7e12ed9385798af5b62dced..914739bf10784529ffb2e08bd057efa5
          ChunkPos chunkOrigin = ChunkPos.containing(this.origin);
  
          for (int x = -8 + chunkOrigin.x(); x <= 8 + chunkOrigin.x(); x++) {
-@@ -612,6 +673,11 @@ public class EnderDragonFight extends SavedData {
+@@ -614,6 +675,11 @@ public class EnderDragonFight extends SavedData {
      }
  
      public boolean respawnDragon(final List<EndCrystal> crystals) { // CraftBukkit - return boolean

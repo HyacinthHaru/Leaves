@@ -5,23 +5,23 @@ Subject: [PATCH] Leaves Extra Yggdrasil Service
 
 
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index aa7f2ba4d931f98ce15c52dc2b99f07504149582..0acf415f9391545d5ab69fbe5c3b1c58daf49b4f 100644
+index 032ccddc1faaf7e317142ef640e108433e0a689c..841cd7f412e2824d91f09684ca4210631b4c7ec4 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -190,7 +190,7 @@ public class Main {
-                 universePath = new File(bukkitConfiguration.getString("settings.world-container", "."));
+@@ -181,7 +181,7 @@ public class Main {
              }
              // Paper end - fix SPIGOT-5824
--            Services services = Services.create(com.destroystokyo.paper.profile.PaperServicesDiscoveryService.create(Proxy.NO_PROXY), universePath, userCacheFile, options); // Paper - pass OptionSet to load paper config files; override authentication service; fix world-container
-+            Services services = Services.create(org.leavesmc.leaves.profile.LeavesAuthenticationService.create(Proxy.NO_PROXY), universePath, userCacheFile, options); // Paper - pass OptionSet to load paper config files; override authentication service; fix world-container // Leaves - extra-yggdrasil-service
+             Services services = Services.create(
+-                com.destroystokyo.paper.profile.PaperServicesDiscoveryService.create(Proxy.NO_PROXY, SharedConstants.getCurrentVersion().id()), universePath, userCacheFile, options // Paper - pass OptionSet to load paper config files; override authentication service; fix world-container
++                org.leavesmc.leaves.profile.LeavesAuthenticationService.create(Proxy.NO_PROXY, SharedConstants.getCurrentVersion().id()), universePath, userCacheFile, options // Paper - pass OptionSet to load paper config files; override authentication service; fix world-container // Leaves - extra-yggdrasil-service
+             );
              NotificationManager notificationManager = new NotificationManager();
              ManagementServer jsonRpcServer = JsonRpc.create(settings, notificationManager);
-             String levelName = Optional.ofNullable((String) options.valueOf("world")).orElse(settings.getProperties().levelName); // CraftBukkit
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 45087c8da75b04c6afa3994e9d220c36ba14e137..fb63efda791718fa934cd968e6adb3bb3bdf1da3 100644
+index 3f7aae80de1c465bf7e638a6ee2d27e20033f3a1..376b3a9c581892d478bc1a70725d25b0402aea67 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -252,7 +252,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -256,7 +256,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      private boolean isDemo;
      private volatile boolean isReady;
      private long lastOverloadWarningNanos;

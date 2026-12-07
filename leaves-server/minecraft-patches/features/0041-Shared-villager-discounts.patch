@@ -5,10 +5,10 @@ Subject: [PATCH] Shared villager discounts
 
 
 diff --git a/net/minecraft/world/entity/ai/gossip/GossipContainer.java b/net/minecraft/world/entity/ai/gossip/GossipContainer.java
-index 41f8df338bc58678493fbcf838cd1736871665e7..2325660a74aa6ad667586d4ed9467e4064ee7cbe 100644
+index 62a9f3509ad7d6a506012a396a1902cfef969c0c..efbccc2f4afceb8169c937e76c535056f4720432 100644
 --- a/net/minecraft/world/entity/ai/gossip/GossipContainer.java
 +++ b/net/minecraft/world/entity/ai/gossip/GossipContainer.java
-@@ -122,6 +122,16 @@ public class GossipContainer {
+@@ -121,6 +121,16 @@ public class GossipContainer {
  
      public int getReputation(final UUID entity, final Predicate<GossipType> types) {
          GossipContainer.EntityGossips entry = this.gossips.get(entity);

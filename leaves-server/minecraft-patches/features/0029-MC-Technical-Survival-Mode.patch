@@ -6,10 +6,10 @@ Subject: [PATCH] MC Technical Survival Mode
 Will automatically overwrite some configuration after startup
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 40f6c62ecef4745dc3c45204a2f237069f9a45a6..68ed2ae421c188f2047a9386d19341bde5dbbd65 100644
+index daab4af264aafe18fadd3bf2488535dcd9c042ef..fb04e320d70914f7fa8d837d7b2ca1a730dd508f 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -1819,7 +1819,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1871,7 +1871,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public boolean isInvulnerableTo(final ServerLevel level, final DamageSource source) {
          // Paper start - disable player cramming
          return (super.isInvulnerableTo(level, source) || this.isChangingDimension() && !source.is(DamageTypes.ENDER_PEARL) || !this.connection.hasClientLoaded())
@@ -19,7 +19,7 @@ index 40f6c62ecef4745dc3c45204a2f237069f9a45a6..68ed2ae421c188f2047a9386d19341bd
      }
  
 diff --git a/net/minecraft/world/entity/ai/behavior/AcquirePoi.java b/net/minecraft/world/entity/ai/behavior/AcquirePoi.java
-index e2eb02d8a0a9481be2308c9052582591bc4f9850..ae8512e3aa1371f4a98536af12e2d9701cc3d6c4 100644
+index 019a5cbef59465147cbc59e2b8580624cac379e8..b2ff2551f3fc8c0e2f6b5444d124ee01533c4e10 100644
 --- a/net/minecraft/world/entity/ai/behavior/AcquirePoi.java
 +++ b/net/minecraft/world/entity/ai/behavior/AcquirePoi.java
 @@ -78,7 +78,7 @@ public class AcquirePoi {
@@ -45,20 +45,20 @@ index f846a219726b137272e8d9ed1fca221f52cf3129..3c667a6c940af7350646cec5d2097cf7
                  || ((ServerLevel) this.level()).getDragonFight() == null
                  || ((ServerLevel) this.level()).getDragonFight().respawnStage == null
 diff --git a/net/minecraft/world/entity/item/PrimedTnt.java b/net/minecraft/world/entity/item/PrimedTnt.java
-index df35f161c3e487872075a5833463e9b12914a2b5..c44e02c9151e03ae3f53b0ef113d1b54eb2bae55 100644
+index 5660b4ff7bc7e7bf964b367e01e778e0d7be4d9a..4c3c26552450124747eb93687f1d652e560566cb 100644
 --- a/net/minecraft/world/entity/item/PrimedTnt.java
 +++ b/net/minecraft/world/entity/item/PrimedTnt.java
-@@ -105,7 +105,7 @@ public class PrimedTnt extends Entity implements TraceableEntity {
+@@ -104,7 +104,7 @@ public class PrimedTnt extends Entity implements TraceableEntity {
  
      @Override
      public void tick() {
--        if (this.level().spigotConfig.maxTntTicksPerTick > 0 && ++this.level().spigotConfig.currentPrimedTnt > this.level().spigotConfig.maxTntTicksPerTick) { return; } // Spigot
-+        if (this.level().spigotConfig.maxTntTicksPerTick > 0 && ++this.level().spigotConfig.currentPrimedTnt > (org.leavesmc.leaves.LeavesConfig.modify.mcTechnicalMode ? 2000 : this.level().spigotConfig.maxTntTicksPerTick)) { return; } // Spigot // Leaves - mc technical survival mode
+-        if (this.level().paperConfig().fixes.maxTntPerTick > 0 && ++this.level().currentPrimedTnt > this.level().paperConfig().fixes.maxTntPerTick) { return; } // Paper - max TNT per tick
++        if (this.level().paperConfig().fixes.maxTntPerTick > 0 && ++this.level().currentPrimedTnt > (org.leavesmc.leaves.LeavesConfig.modify.mcTechnicalMode ? 2000 : this.level().paperConfig().fixes.maxTntPerTick)) { return; } // Paper - max TNT per tick // Leaves - mc technical survival mode
          this.handlePortal();
          this.applyGravity();
          this.move(MoverType.SELF, this.getDeltaMovement());
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index 06c63a3429d010546c8b9de610cbae7bf6bb6935..f2f12a283a63098f744f1c59f0ac97b3c66cc464 100644
+index 33633872caf02e0f69451c3f9a7e87bbab6f74ec..31334cea98a64c6303685a44d716497c1ba4cc06 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
 @@ -89,7 +89,7 @@ public final class NaturalSpawner {
@@ -71,7 +71,7 @@ index 06c63a3429d010546c8b9de610cbae7bf6bb6935..f2f12a283a63098f744f1c59f0ac97b3
                              entity.spawnReason == org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.CHUNK_GEN)) {
                          continue;
 diff --git a/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java b/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
-index cfc5d310bb3c8c13922bb6a5c2138650005ed5f1..27588b906682a415fc69fd8063bc982f3f7964cc 100644
+index b594e92adc4ba7e0e98c2240913244ba34b60a0b..7fd6bc124aba985204bd2555bac6a2c6a6c2016c 100644
 --- a/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BeehiveBlockEntity.java
 @@ -321,7 +321,7 @@ public class BeehiveBlockEntity extends BlockEntity {
@@ -84,19 +84,19 @@ index cfc5d310bb3c8c13922bb6a5c2138650005ed5f1..27588b906682a415fc69fd8063bc982f
                  }
                  // Paper end - Fix bees aging inside; use exitTickCounter to keep actual bee life
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index c5cc9ff1dcaaf7aebd17ce06d5cb8c482eebcc68..02eafa0fb4dbe2e0b670a4f4597a2149576b5fd1 100644
+index dfbb33c46063971c6bad17350a332781218a6741..d06985c7595c1914b49877f491bef3f116a29c41 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-@@ -266,7 +266,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -268,7 +268,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
                  origItemStack.setCount(originalItemCount);
              }
          }
 -        if (foundItem && level.paperConfig().hopper.cooldownWhenFull) { // Inventory was full - cooldown
 +        if (foundItem && level.paperConfig().hopper.cooldownWhenFull && !org.leavesmc.leaves.LeavesConfig.modify.mcTechnicalMode) { // Inventory was full - cooldown // Leaves - mc technical survival mode
-             hopper.setCooldown(level.spigotConfig.hopperTransfer);
+             hopper.setCooldown(level.paperConfig().tickRates.hopperTransfer);
          }
          return false;
-@@ -312,7 +312,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -314,7 +314,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
          }
          updatedContainer.setChanged();
  

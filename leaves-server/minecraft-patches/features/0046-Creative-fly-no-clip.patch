@@ -5,12 +5,12 @@ Subject: [PATCH] Creative fly no clip
 
 
 diff --git a/net/minecraft/world/entity/ExperienceOrb.java b/net/minecraft/world/entity/ExperienceOrb.java
-index 674ef836e7d996a5810e653cd1e00bb295308547..e679e863eacdcec40dfa9d91e8ee051610d64601 100644
+index 0a63e730be88f9e2bb9426ada481bd9dc54efde1..6571b35b5c9954736f0084878e3a239fbbeb9b02 100644
 --- a/net/minecraft/world/entity/ExperienceOrb.java
 +++ b/net/minecraft/world/entity/ExperienceOrb.java
-@@ -202,7 +202,7 @@ public class ExperienceOrb extends Entity {
-         Player prevTarget = this.followingPlayer; // CraftBukkit - store old target
-         if (this.followingPlayer == null || this.followingPlayer.isSpectator() || this.followingPlayer.distanceToSqr(this) > 64.0) {
+@@ -214,7 +214,7 @@ public class ExperienceOrb extends Entity {
+             || this.followingPlayer.isSpectator()
+             || this.followingPlayer.distanceToSqr(this) > 64.0) {
              Player nearestPlayer = this.level().getNearestPlayer(this, 8.0);
 -            if (nearestPlayer != null && !nearestPlayer.isSpectator() && !nearestPlayer.isDeadOrDying()) {
 +            if (nearestPlayer != null && !nearestPlayer.isCreativeFlyOrSpectator() && !nearestPlayer.isDeadOrDying()) { // Leaves - creative no clip
@@ -18,10 +18,10 @@ index 674ef836e7d996a5810e653cd1e00bb295308547..e679e863eacdcec40dfa9d91e8ee0516
              } else {
                  this.followingPlayer = null;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c6ab40045 100644
+index b3f4cf80e5e910aa54e4e480b48724cb0c863a3e..5bb03de3574ae6f8648476f12b96e7764199af51 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -243,8 +243,8 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -258,8 +258,8 @@ public abstract class Player extends Avatar implements ContainerUser {
  
      @Override
      public void tick() {
@@ -32,7 +32,7 @@ index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c
              this.setOnGround(false);
          }
  
-@@ -371,7 +371,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -386,7 +386,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.SWIMMING)) {
              Pose desiredPose = this.getDesiredPose();
              Pose actualPose;
@@ -41,7 +41,7 @@ index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c
                  actualPose = desiredPose;
              } else if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.CROUCHING)) {
                  actualPose = Pose.CROUCHING;
-@@ -499,7 +499,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -515,7 +515,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          this.checkInventoryMaps(); // Paper - Rework map holder tracking - inventory and equipment have been ticked, maps that were not ticked have left the inventory
          this.yHeadRot = this.getYRot();
          this.setSpeed((float)this.getAttributeValue(Attributes.MOVEMENT_SPEED));
@@ -50,7 +50,7 @@ index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c
              AABB pickupArea;
              if (this.isPassenger() && !this.getVehicle().isRemoved()) {
                  pickupArea = this.getBoundingBox().minmax(this.getVehicle().getBoundingBox()).inflate(1.0, 0.0, 1.0);
-@@ -1815,6 +1815,31 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1876,6 +1876,31 @@ public abstract class Player extends Avatar implements ContainerUser {
          return this.gameMode() == GameType.SPECTATOR;
      }
  
@@ -83,10 +83,10 @@ index 21fb9bff3f2fee87da91d83b383995ba0b9d87d2..5a42b68f03645dce36b92f914693503c
      public boolean isPickable() {
          return !this.isSpectator() && super.isPickable();
 diff --git a/net/minecraft/world/item/BlockItem.java b/net/minecraft/world/item/BlockItem.java
-index c14a2ba18a0bd648394e6a1c0da6c60c2eb7b2f5..d267b32cd00c78b5a4ee0218c81ffd1641f60c2a 100644
+index 6b17ab062cd2b04ea98dbf21297947f8f5f87196..bcca17a9af39f497fb602c64adba5ac81618a8cb 100644
 --- a/net/minecraft/world/item/BlockItem.java
 +++ b/net/minecraft/world/item/BlockItem.java
-@@ -178,8 +178,9 @@ public class BlockItem extends Item {
+@@ -183,8 +183,9 @@ public class BlockItem extends Item {
          Player player = context.getPlayer();
          // CraftBukkit start
          Level world = context.getLevel(); // Paper - Cancel hit for vanished players
@@ -111,7 +111,7 @@ index 8a5404e79028e9f0bfdb5f16599226679109e710..bc5e51a39bd0ea2b8602b4dccf715d97
  
              org.bukkit.event.block.BlockCanBuildEvent event = new org.bukkit.event.block.BlockCanBuildEvent(org.bukkit.craftbukkit.block.CraftBlock.at(context.getLevel(), pos), player, stateForPlacement.asBlockData(), defaultReturn, org.bukkit.craftbukkit.CraftEquipmentSlot.getHand(context.getHand())); // Paper - Expose hand in BlockCanBuildEvent
 diff --git a/net/minecraft/world/level/block/entity/ShulkerBoxBlockEntity.java b/net/minecraft/world/level/block/entity/ShulkerBoxBlockEntity.java
-index c0ec84f3366297b72a12b1f534fd29226165034f..18591428f887f2465fbef0a929dfac40e0315013 100644
+index 0723a7bb0338c6fd3475f60a1e5938e813c31f98..24c458d864d7c90eb8d138b5e9eb438931bca9db 100644
 --- a/net/minecraft/world/level/block/entity/ShulkerBoxBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/ShulkerBoxBlockEntity.java
 @@ -152,7 +152,7 @@ public class ShulkerBoxBlockEntity extends RandomizableContainerBlockEntity impl
@@ -124,7 +124,7 @@ index c0ec84f3366297b72a12b1f534fd29226165034f..18591428f887f2465fbef0a929dfac40
                              MoverType.SHULKER_BOX,
                              new Vec3(
 diff --git a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
-index 2126385a1fb5c89e01920f3a8cc77eb4ac78c87e..e8dd3f5993a0d542bc8ce67afed48b041c02d86b 100644
+index bbcb91436256b73e13a7af9787e1d844e01a6cda..4cc16433ffc57e293486536de980c9dd2ff2a83f 100644
 --- a/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 +++ b/net/minecraft/world/level/block/piston/PistonMovingBlockEntity.java
 @@ -144,7 +144,7 @@ public class PistonMovingBlockEntity extends BlockEntity {
