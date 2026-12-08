@@ -17,7 +17,7 @@ index b938e10fe5b5f3aae1d18ee769827535ed543a9c..7f2ff55dbcc2f8e259590d9a4d1c7eea
          Map<PlayerAdvancements.TriggerInstanceKey, T> listenersForType = advancements.getTriggerMapForType(this);
          if (listenersForType != null && !listenersForType.isEmpty()) {
 diff --git a/net/minecraft/network/Connection.java b/net/minecraft/network/Connection.java
-index 4cc99aa18b68cefef5a5664992ee3a5fcf979e9d..f3478fb6eb6bb814dfc9c3485cc92ba973b6e530 100644
+index 7eab7415ef613bb1863a43f343a594f1d5f73f6a..a63b6debe6e7fc3cf5c0b91f0a959b12562cbeb0 100644
 --- a/net/minecraft/network/Connection.java
 +++ b/net/minecraft/network/Connection.java
 @@ -74,7 +74,7 @@ public class Connection extends SimpleChannelInboundHandler<Packet<?>> {
@@ -231,10 +231,10 @@ index 7cf34fc7ed2a9685cb25fc09f1916a36718ee687..cd151ec179e91ae68f72aace5bcd1e23
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index 0087bf40be7e13639a32ce2328762f28c96333d9..b437548955b4f658b2d78cd171f547c6e0e409c0 100644
+index eb80bee1b52dfbfd58b118225595a014e7664079..0975ed371932217a825f326492c15f0dff6bda6f 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
-@@ -1415,6 +1415,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1414,6 +1414,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
                      }
                  } else {
                      this.removePlayer(player);
@@ -306,7 +306,7 @@ index 66eb559b81796271727fe9bc735f331b2f712358..8368d2d6806355eb1bcb4159c600b7d1
                  ServerLevel.this.updateSleepingPlayerList();
              }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 2a2f8c9418b6520cae23f33d1ef36aaa79c084de..f4902c694b3d1fe94fe0c4d53cc7511390999011 100644
+index 1df6104787353d33f45f8c1596e3f91eb9678f71..9e69f103e4fb972948b3fdde44da1cb04945b518 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -240,7 +240,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -529,7 +529,7 @@ index b9748a392c9f76e61a1b673085b4dd74c007c70d..654e7956e7d540842a16d797247b6aa1
  
          if (this.locatorBarEnabled) { // Paper - optimize ServerWaypointManager with locator bar disabled
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 9f171bd07c1bc457cfb6890f9a3b2d341605a3b6..88460642df4abaaa284531b4506b11204ae8a624 100644
+index 33cc54a53b22979bcb7cc533d021b90b6eaa0608..132694aa9a3e4f00ee7331812824d74a53b3e28b 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1445,7 +1445,7 @@ public abstract class Entity
@@ -551,7 +551,7 @@ index 9f171bd07c1bc457cfb6890f9a3b2d341605a3b6..88460642df4abaaa284531b4506b1120
          final boolean xZero = movement.x == 0.0;
          final boolean yZero = movement.y == 0.0;
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index c169c763fa3e3455eebcc4a3f58127317ba25441..82f0f32a41fec92946b454435bb0da1512553d4b 100644
+index a6033a07a90b4a2e95f66f18a64408cb89ec9402..88e4738ffaaeb3c112575d017938189794abc6b6 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -3303,7 +3303,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -641,7 +641,7 @@ index 00075e6e2efaebfb92c3a734c460bdc26af72aad..b3f4cf80e5e910aa54e4e480b48724cb
              boolean cancelled = false;
              if (entity instanceof final ServerPlayer directHitPlayer) {
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index 15caf78d5ede6d1c2ff03ac3493cb060d9e6a2d3..1d8fec706e506882904e87da703f6a812b977e72 100644
+index c579065df36567377d7898508dc9bc494dbe01d2..b4649b1111b1fc45423b78863e92e8caffcd7687 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -61,7 +61,7 @@ public class FishingHook extends Projectile {
@@ -686,7 +686,7 @@ index 8a8f874edaebdbeb284be3ebeee988a90328ff51..1b9c26743f9e5eae707bdcb7aca07f68
          return switch (this.getStatus()) {
              case IN_WATER, UNDER_WATER, UNDER_FLOWING_WATER -> SoundEvents.BOAT_PADDLE_WATER;
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 0fc402ed7966f7e7d95f7091dabbe46a26a8ca96..42fa47a2c17a4f4a622a44999a67295515119543 100644
+index 08a4311adcba2b66f47e1e613fd73ff1312d5d97..6456796b755ff7e6c50f4874659e074335b3ef59 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
 @@ -400,6 +400,7 @@ public abstract class AbstractContainerMenu {

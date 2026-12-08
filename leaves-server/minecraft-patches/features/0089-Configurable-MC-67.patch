@@ -5,10 +5,10 @@ Subject: [PATCH] Configurable MC-67
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index c2cc38c7675e6008e536d18282d4214ec85ee6ce..b3da4c811b10fce5aee624ba8492b770834caed1 100644
+index d0b9051eefd3bb5be1eceb022062944d6987ef73..4d2d73b46b94ece280f616ecaf0a70b0a961d4bc 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4498,6 +4498,7 @@ public abstract class Entity
+@@ -4505,6 +4505,7 @@ public abstract class Entity
      }
  
      public boolean canTeleport(final Level from, final Level to) {

@@ -26,7 +26,7 @@ This patch is Powered by CrystalCarpetAddition(https://github.com/Crystal0404/Cr
  */
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index b23a5476c6d81e327bdc76aee2f5934fa66e973e..e219fa029b4b23373f283a2b58ce7c7b86a5ecaf 100644
+index 34ab9e2e053a9749dfeeeef4a5682eb91871da62..3ac04aad95d7f4c892868644aeebe71bd45ada21 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -203,7 +203,7 @@ public abstract class Entity
@@ -56,7 +56,7 @@ index b23a5476c6d81e327bdc76aee2f5934fa66e973e..e219fa029b4b23373f283a2b58ce7c7b
  
          for (Entity newPassenger : newPassengers) {
              newPassenger.startRiding(newEntity, true, false);
-@@ -4510,6 +4510,7 @@ public abstract class Entity
+@@ -4517,6 +4517,7 @@ public abstract class Entity
      }
  
      public boolean canTeleport(final Level from, final Level to) {
@@ -65,7 +65,7 @@ index b23a5476c6d81e327bdc76aee2f5934fa66e973e..e219fa029b4b23373f283a2b58ce7c7b
          if (!this.isAlive() || !this.valid) return false; // Paper - Fix item duplication and teleport issues
          if (from.dimension() == Level.END && to.dimension() == Level.OVERWORLD) {
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 8e9f813aba5eac6455959cea7dfbcc37285b9a1b..237d210efa2468e961a902af472e78a61faecb6f 100644
+index 3d0a346ba7c62991edb0ca62d03444b39af740a6..c94733add9b6aa8ce2b659316d37ad03f728a80e 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
 @@ -429,6 +429,16 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs

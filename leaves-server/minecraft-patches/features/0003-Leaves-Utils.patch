@@ -5,7 +5,7 @@ Subject: [PATCH] Leaves Utils
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 6cd67e16b48d7cbe40091a0f27bf43d8c2d69c2a..9f171bd07c1bc457cfb6890f9a3b2d341605a3b6 100644
+index 8c1ab6bb8b03ecba4ee26544e583fd391e0c5731..33cc54a53b22979bcb7cc533d021b90b6eaa0608 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -393,6 +393,7 @@ public abstract class Entity
@@ -32,7 +32,7 @@ index 6cd67e16b48d7cbe40091a0f27bf43d8c2d69c2a..9f171bd07c1bc457cfb6890f9a3b2d34
          } catch (Throwable t) {
              CrashReport report = CrashReport.forThrowable(t, "Loading entity NBT");
              CrashReportCategory category = report.addCategory("Entity being loaded");
-@@ -4814,7 +4817,7 @@ public abstract class Entity
+@@ -4821,7 +4824,7 @@ public abstract class Entity
          return this.is(EntityTypeTags.DEFLECTS_PROJECTILES) ? ProjectileDeflection.REVERSE : ProjectileDeflection.NONE;
      }
  
@@ -41,7 +41,7 @@ index 6cd67e16b48d7cbe40091a0f27bf43d8c2d69c2a..9f171bd07c1bc457cfb6890f9a3b2d34
          return null;
      }
  
-@@ -5648,4 +5651,10 @@ public abstract class Entity
+@@ -5655,4 +5658,10 @@ public abstract class Entity
          return ((ServerLevel) this.level()).isPositionEntityTicking(this.blockPosition());
      }
      // Paper end

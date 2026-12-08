@@ -5,10 +5,10 @@ Subject: [PATCH] Bytebuf API
 
 
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index 66fe601d21ece91de0264deb227014e369f65eaa..bcadd9272fb351c647e63c73ded261993d8a4c3b 100644
+index dd5611d679a3fb9b86d8278c96c92132e1e36b43..a182c08d6f4a8fdc79df40393204191ddc5131a8 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -3108,4 +3108,10 @@ public final class Bukkit {
+@@ -3114,4 +3114,10 @@ public final class Bukkit {
          return server.getPhotographerManager();
      }
      // Leaves end - Photographer API
@@ -20,7 +20,7 @@ index 66fe601d21ece91de0264deb227014e369f65eaa..bcadd9272fb351c647e63c73ded26199
 +    // Leaves end - Bytebuf API
  }
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index cfc9afd3b9ad30c11a3a54ed3ba41bceb2101aeb..bb563b82dcbf618f6de2703deb0fb1b381a241fd 100644
+index 0601672a2b8496c6e313a6b904356b662016ad87..8af23b092590d433d921c554465860927c272254 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
 @@ -2822,4 +2822,8 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi

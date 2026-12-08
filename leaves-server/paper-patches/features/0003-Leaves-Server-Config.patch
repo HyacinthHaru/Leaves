@@ -30,10 +30,10 @@ index a4874a39e67f510477061039935002f9c862996d..17b1aa6f517c5361df947c2ca18fa5f2
          io.papermc.paper.command.PaperCommands.registerCommands(this.console); // Paper
          this.spark.registerCommandBeforePlugins(this); // Paper - spark
 diff --git a/src/main/java/org/bukkit/craftbukkit/Main.java b/src/main/java/org/bukkit/craftbukkit/Main.java
-index eb0ac87536692ea1215bdbb4646cfa6589e6fb10..a859d4807ab1ed1738788c1d9195ba913cbda6eb 100644
+index 9659e3994adafc8bbde42ac4b690aa060ed6b83a..5a379693ffb68f3b600bbe450aa5fa9eedd23eb7 100644
 --- a/src/main/java/org/bukkit/craftbukkit/Main.java
 +++ b/src/main/java/org/bukkit/craftbukkit/Main.java
-@@ -149,6 +149,14 @@ public class Main {
+@@ -150,6 +150,14 @@ public class Main {
                          .ofType(String.class)
                          .defaultsTo("Unknown Server")
                          .describedAs("Name");

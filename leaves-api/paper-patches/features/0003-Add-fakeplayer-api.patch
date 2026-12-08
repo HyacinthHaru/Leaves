@@ -5,10 +5,10 @@ Subject: [PATCH] Add fakeplayer api
 
 
 diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index 70341319ef4727fffd598d2792cb8aa73c3aafea..57d2ede0d3692b9ed6cd27a29e4e6f9dc1c8a612 100644
+index 67f2a707849f5b270141ca0f5b0fdf759c841609..a8ab40e2f04fdda2c3aeb3d49777ca3f3f6cf338 100644
 --- a/src/main/java/org/bukkit/Bukkit.java
 +++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -3091,4 +3091,15 @@ public final class Bukkit {
+@@ -3097,4 +3097,15 @@ public final class Bukkit {
      public static void restart() {
          server.restart();
      }
@@ -25,11 +25,11 @@ index 70341319ef4727fffd598d2792cb8aa73c3aafea..57d2ede0d3692b9ed6cd27a29e4e6f9d
 +    // Leaves end - Bot API
  }
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index cabdc9a2be761d3500739d0bf48113d318985ddd..5649899e2cab2cca8d7a1a37f5dd7bda7ab767d8 100644
+index 832dd1f220458b04314558fb08c8dad51a206ef2..0288ebc9909f08f4285e86a3c314f1a51ef015ea 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
 @@ -2809,4 +2809,13 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
-      * @return The contact information, or null if not set
+      * @return The contact information, or {@code null} if not set
       */
      @Nullable String getContact();
 +
