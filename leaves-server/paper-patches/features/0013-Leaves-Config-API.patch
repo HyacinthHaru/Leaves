@@ -5,10 +5,10 @@ Subject: [PATCH] Leaves Config API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index a7cc9a4ecb75ceccc60d88960332ae1a36220fc0..f370ddad320e03fc9cbf0f6f83f6ac6a909d1a2e 100644
+index bc5340b9de93ca1df6589356558ffd10236d490d..86570987eb20b29823f8f902fe9e4b51660564f2 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -2898,4 +2898,11 @@ public final class CraftServer implements Server {
+@@ -2896,4 +2896,11 @@ public final class CraftServer implements Server {
          return org.leavesmc.leaves.bytebuf.internal.InternalBytebufHandler.allocator();
      }
      // Leaves end - Bytebuf API

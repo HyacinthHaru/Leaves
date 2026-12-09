@@ -5,19 +5,10 @@ Subject: [PATCH] Bytebuf API
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index a79990dab675a9cfda0a8cbce202f8b5aa2c5dd0..a7cc9a4ecb75ceccc60d88960332ae1a36220fc0 100644
+index a79990dab675a9cfda0a8cbce202f8b5aa2c5dd0..bc5340b9de93ca1df6589356558ffd10236d490d 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -403,6 +403,8 @@ public final class CraftServer implements Server {
- 
-         CraftRegistry.setMinecraftRegistry(console.registryAccess());
- 
-+        org.leavesmc.leaves.bytebuf.internal.InternalBytebufHandler.init(); // Leaves - Bytebuf API
-+
-         if (!Main.useConsole) {
-             this.getLogger().info("Console input is disabled due to --noconsole command argument");
-         }
-@@ -2889,4 +2891,11 @@ public final class CraftServer implements Server {
+@@ -2889,4 +2889,11 @@ public final class CraftServer implements Server {
          return photographerManager;
      }
      // Leaves end - replay mod api

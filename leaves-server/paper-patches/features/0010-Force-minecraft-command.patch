@@ -4,6 +4,22 @@ Date: Fri, 2 Feb 2024 13:18:22 +0800
 Subject: [PATCH] Force minecraft command
 
 
+diff --git a/src/main/java/io/papermc/paper/command/brigadier/PaperCommands.java b/src/main/java/io/papermc/paper/command/brigadier/PaperCommands.java
+index 8ca1478b4e231419494c14cccea899e057a890d9..921daa29c1ee37838545f8b57255ef8220fc9f53 100644
+--- a/src/main/java/io/papermc/paper/command/brigadier/PaperCommands.java
++++ b/src/main/java/io/papermc/paper/command/brigadier/PaperCommands.java
+@@ -134,6 +134,11 @@ public class PaperCommands implements Commands, PaperRegistrar<LifecycleEventOwn
+ 
+     private boolean registerIntoDispatcher(final LiteralCommandNode<CommandSourceStack> node, boolean override) {
+         final CommandNode<CommandSourceStack> existingChild = this.getDispatcher().getRoot().getChild(node.getLiteral());
++        // Leaves start - force minecraft command
++        if (org.leavesmc.leaves.LeavesConfig.mics.forceMinecraftCommand && existingChild != null && this.getDispatcher().getRoot().getChild("minecraft:" + node.getLiteral()) != null) {
++            return false;
++        }
++        // Leaves end - force minecraft command
+         if (existingChild != null && existingChild.apiCommandMeta == null && !(existingChild instanceof BukkitCommandNode)) {
+             override = true; // override vanilla commands
+         }
 diff --git a/src/main/java/io/papermc/paper/command/brigadier/bukkit/BukkitBrigForwardingMap.java b/src/main/java/io/papermc/paper/command/brigadier/bukkit/BukkitBrigForwardingMap.java
 index d08ca38b4f04f7834de4ab64e5f794e8e26ec746..744db73d6cb89ca0256835cb2e98d427fe0f629a 100644
 --- a/src/main/java/io/papermc/paper/command/brigadier/bukkit/BukkitBrigForwardingMap.java

@@ -6,10 +6,10 @@ Subject: [PATCH] Wool Hopper Counter
 This patch is Powered by fabric-carpet(https://github.com/gnembon/fabric-carpet)
 
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..bd8d393e73ee0337d4d2958fafbbdbaaeaffdab2 100644
+index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..425aadc51cd1f0f179a70d2379fb63f9de65926c 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-@@ -197,8 +197,30 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -197,8 +197,31 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
                  changed |= action.getAsBoolean();
              }
  
@@ -18,10 +18,11 @@ index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..bd8d393e73ee0337d4d2958fafbbdbaa
 +                net.minecraft.world.item.DyeColor woolColor = org.leavesmc.leaves.util.WoolUtils.getWoolColorAtPosition(level, entity.getBlockPos().relative(state.getValue(HopperBlock.FACING)));
 +                if (woolColor != null) {
 +                    for (int unlimited = 0; unlimited < Short.MAX_VALUE; unlimited++) {
-+                        changed |= suckInItems(level, entity);
-+                        if (!changed) {
++                        boolean sucked = suckInItems(level, entity);
++                        if (!sucked) {
 +                            break;
 +                        } else {
++                            changed = true;
 +                            woolHopperCounter(level, pos, state, HopperBlockEntity.getContainerAt(level, pos));
 +                        }
 +                    }
@@ -40,7 +41,7 @@ index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..bd8d393e73ee0337d4d2958fafbbdbaa
                  setChanged(level, pos, state);
                      // Leaves start - pca
                      if (org.leavesmc.leaves.LeavesConfig.protocol.pca.enable) {
-@@ -415,6 +437,13 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -415,6 +438,13 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
      // Paper end - Perf: Optimize Hoppers
  
      private static boolean ejectItems(final Level level, final BlockPos blockPos, final HopperBlockEntity self) {
@@ -54,7 +55,7 @@ index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..bd8d393e73ee0337d4d2958fafbbdbaa
          Container container = getAttachedContainer(level, blockPos, self);
          if (container == null) {
              return false;
-@@ -428,6 +457,26 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -428,6 +458,26 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
          return hopperPush(level, container, direction, self); // Paper - Perf: Optimize Hoppers
      }
  
@@ -81,7 +82,7 @@ index 2b1e5917b5e42f3908b540ef1d3cbeb9d09f883f..bd8d393e73ee0337d4d2958fafbbdbaa
      // Paper start - Add PrepareHopperTransferEvent
      private static long callPrepareTransferEvent(final Level level, final Container source, final Container destination, final boolean didSourceInitiate) {
          if (io.papermc.paper.event.inventory.PrepareHopperTransferEvent.getHandlerList().getRegisteredListeners().length == 0 || level.paperConfig().hopper.disableMoveEvent || source.isEmpty()) {
-@@ -547,6 +596,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
+@@ -547,6 +597,7 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
      }
  
      public static boolean addItem(final Container container, final ItemEntity entity) {

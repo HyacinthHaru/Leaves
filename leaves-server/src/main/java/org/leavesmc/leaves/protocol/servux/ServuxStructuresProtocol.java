@@ -4,6 +4,8 @@ import io.netty.buffer.Unpooled;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -203,10 +205,18 @@ public class ServuxStructuresProtocol implements LeavesProtocol {
     public static ListTag getStructureList(Map<ChunkPos, StructureStart> structures, ServerLevel world) {
         ListTag list = new ListTag();
         StructurePieceSerializationContext ctx = StructurePieceSerializationContext.fromLevel(world);
+        Registry<Structure> structureRegistry = ctx.registryAccess().lookupOrThrow(Registries.STRUCTURE);
 
         for (Map.Entry<ChunkPos, StructureStart> entry : structures.entrySet()) {
             ChunkPos pos = entry.getKey();
-            list.add(entry.getValue().createTag(ctx, pos));
+            StructureStart start = entry.getValue();
+            Identifier key = structureRegistry.getKey(start.getStructure());
+            if (key == null) {
+                continue;
+            }
+            CompoundTag tag = start.createTag(ctx, pos);
+            tag.putString("id", key.toString());
+            list.add(tag);
         }
 
         return list;

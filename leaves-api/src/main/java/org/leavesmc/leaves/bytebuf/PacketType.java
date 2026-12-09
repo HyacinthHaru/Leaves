@@ -31,6 +31,7 @@ public interface PacketType {
         BUNDLE("clientbound/bundle"),
         BUNDLE_DELIMITER("clientbound/bundle_delimiter"),
         ADD_ENTITY("clientbound/add_entity"),
+        ADD_ENTITY_MOTION("clientbound/add_entity_motion"),
         ANIMATE("clientbound/animate"),
         AWARD_STATS("clientbound/award_stats"),
         BLOCK_CHANGED_ACK("clientbound/block_changed_ack"),
@@ -159,7 +160,12 @@ public interface PacketType {
         SET_PLAYER_INVENTORY("clientbound/set_player_inventory"),
         CUSTOM_QUERY("clientbound/custom_query"),
         LOGIN_FINISHED("clientbound/login_finished"),
+        KEY("clientbound/key"),
+        SETUP_COMPRESSION("clientbound/setup_compression"),
+        APPLY_OPTIONS("clientbound/apply_options"),
+        @Deprecated(forRemoval = true)
         HELLO("clientbound/hello"),
+        @Deprecated(forRemoval = true)
         LOGIN_COMPRESSION("clientbound/login_compression"),
         LOGIN_DISCONNECT("clientbound/login_disconnect"),
         PONG_RESPONSE("clientbound/pong_response"),
@@ -257,6 +263,7 @@ public interface PacketType {
         CUSTOM_QUERY_ANSWER("serverbound/custom_query_answer"),
         HELLO("serverbound/hello"),
         KEY("serverbound/key"),
+        OPTIONS_APPLIED("serverbound/options_applied"),
         LOGIN_ACKNOWLEDGED("serverbound/login_acknowledged"),
         PING_REQUEST("serverbound/ping_request"),
         STATUS_REQUEST("serverbound/status_request");

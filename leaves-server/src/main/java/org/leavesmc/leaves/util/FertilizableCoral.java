@@ -82,7 +82,7 @@ public interface FertilizableCoral extends BonemealableBlock {
             case 1 -> new PlacedFeature(Holder.direct(new CoralTreeFeature(placedBlock)), List.of());
             default -> new PlacedFeature(blockFeature, List.of(
                 OffsetPlacement.vertical(UniformInt.of(-3, -1)),
-                new CuboidPlacement(UniformInt.of(3, 5), UniformInt.of(3, 5), false, false),
+                new CuboidPlacement(UniformInt.of(4, 6), UniformInt.of(4, 6), false, false),
                 new RandomChancePlacement(0.9F),
                 coralAllowed
             ));

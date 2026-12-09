@@ -5,7 +5,7 @@ Subject: [PATCH] Elytra aeronautics no chunk load
 
 
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index b437548955b4f658b2d78cd171f547c6e0e409c0..cf2c0ccce19f6108884405d551edd6fb1cb2c19d 100644
+index 024131b408d4b037d1473a553992cf289d25c037..140a4cc79b0da2ea48b081d19acbc647231a9a93 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -879,7 +879,8 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -27,7 +27,7 @@ index b437548955b4f658b2d78cd171f547c6e0e409c0..cf2c0ccce19f6108884405d551edd6fb
  
          SectionPos oldSection = player.getLastSectionPos();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 9c12c5db518ad1fea9ba751230cb75a0bed7b4b4..b6b7fd8df961d6c079b5425eb2137478ee59414c 100644
+index ed39be7d6e5b1d3ce55ef5c5fbe568d8409c647c..85e27b0d50f266e997729e89d0ada634d1c0182e 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -940,6 +940,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -42,7 +42,7 @@ index 9c12c5db518ad1fea9ba751230cb75a0bed7b4b4..b6b7fd8df961d6c079b5425eb2137478
              profiler.pop();
              } // Paper - option to disable ticking
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 2bda107b1a30443b559023f6a3192512b8f2f4b1..19d85dc53501d96960ad19b29bebe524dc910990 100644
+index 2bda107b1a30443b559023f6a3192512b8f2f4b1..830f011bfe6503a2fd867df75220c4383b8fbd59 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -625,7 +625,7 @@ public class ServerGamePacketListenerImpl
@@ -54,6 +54,15 @@ index 2bda107b1a30443b559023f6a3192512b8f2f4b1..19d85dc53501d96960ad19b29bebe524
                      !level.areChunksLoadedForMove(this.player.getBoundingBox().expandTowards(new Vec3(targetX, targetY, targetZ).subtract(this.player.position()))) ||
                          !level.areChunksLoadedForMove(vehicle.getBoundingBox().expandTowards(new Vec3(targetX, targetY, targetZ).subtract(vehicle.position())))
                  )) {
+@@ -1586,7 +1586,7 @@ public class ServerGamePacketListenerImpl
+                         speed = this.player.getAbilities().getWalkingSpeed() * 10f;
+                     }
+                     // Paper start - Prevent moving into unloaded chunks
+-                    if (this.player.level().paperConfig().chunks.preventMovingIntoUnloadedChunks && (this.player.getX() != targetX || this.player.getZ() != targetZ) && !level.areChunksLoadedForMove(this.player.getBoundingBox().expandTowards(new Vec3(targetX, targetY, targetZ).subtract(this.player.position())))) {
++                    if (this.player.level().paperConfig().chunks.preventMovingIntoUnloadedChunks && !player.elytraAeronauticsNoChunk && (this.player.getX() != targetX || this.player.getZ() != targetZ) && !level.areChunksLoadedForMove(this.player.getBoundingBox().expandTowards(new Vec3(targetX, targetY, targetZ).subtract(this.player.position())))) { // Leaves - no chunk load
+                         // Paper start - Add fail move event
+                         io.papermc.paper.event.player.PlayerFailMoveEvent event = fireFailMove(io.papermc.paper.event.player.PlayerFailMoveEvent.FailReason.MOVED_INTO_UNLOADED_CHUNK,
+                             targetX, targetY, targetZ, targetYRot, targetXRot, false);
 @@ -1689,6 +1689,7 @@ public class ServerGamePacketListenerImpl
                          allowMovement = !this.hasNewCollision(level, this.player, oldAABB, newBox);
                      } // else: no collision at all detected, why do we care?
@@ -63,7 +72,7 @@ index 2bda107b1a30443b559023f6a3192512b8f2f4b1..19d85dc53501d96960ad19b29bebe524
                  if (!allowMovement) {
                      io.papermc.paper.event.player.PlayerFailMoveEvent event = fireFailMove(io.papermc.paper.event.player.PlayerFailMoveEvent.FailReason.CLIPPED_INTO_BLOCK,
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index dd31951eb6f92bb4ab0edf45b214b04a13006fcd..6f69a9b4b3144e36b94938cc91929d3f8868f8a0 100644
+index a0a94cdace83a276265b42bf010452fcaa39e9b3..ca4b16ab7342eda08418d79ef0fe16ff4d1d28de 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1181,7 +1181,13 @@ public abstract class Entity
@@ -90,7 +99,7 @@ index dd31951eb6f92bb4ab0edf45b214b04a13006fcd..6f69a9b4b3144e36b94938cc91929d3f
      }
  
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index f0ec02733b4133ba8f4bf6745bf2b3d6e5ba8801..1c346585bf186bb83e0da4463fe818c85b3ab851 100644
+index 16d191e04234217f247137507a49711cb012d8f2..efa435a3b38e77378fa2bd738488a72d33b603db 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -3516,6 +3516,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
