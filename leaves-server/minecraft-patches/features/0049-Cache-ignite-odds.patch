@@ -5,7 +5,7 @@ Subject: [PATCH] Cache ignite odds
 
 
 diff --git a/net/minecraft/world/level/block/FireBlock.java b/net/minecraft/world/level/block/FireBlock.java
-index 132edd0e94456378cc8598c39e20749b3cfb382a..bbcd8e84fcf1387dfeef1968af997acc5d380a0b 100644
+index 2cdf9a0ff10ad7b51e542177fbb2abb52249d9ac..1967da9ac8c981637858a782830a621150283e0e 100644
 --- a/net/minecraft/world/level/block/FireBlock.java
 +++ b/net/minecraft/world/level/block/FireBlock.java
 @@ -195,6 +195,7 @@ public class FireBlock extends BaseFireBlock {
@@ -25,7 +25,7 @@ index 132edd0e94456378cc8598c39e20749b3cfb382a..bbcd8e84fcf1387dfeef1968af997acc
                                  if (igniteOdds > 0) {
                                      int odds = (igniteOdds + 40 + level.getDifficulty().getId() * 7) / (age + 30);
                                      if (increasedBurnout) {
-@@ -309,19 +310,32 @@ public class FireBlock extends BaseFireBlock {
+@@ -307,19 +308,32 @@ public class FireBlock extends BaseFireBlock {
      }
  
      private int getIgniteOdds(final LevelReader level, final BlockPos pos) {

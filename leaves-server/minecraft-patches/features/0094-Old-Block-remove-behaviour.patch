@@ -99,10 +99,10 @@ index b9f0d343e0c9d67ad32481f151942a1f777b5deb..f4a0bbce204e5b616028209c5488e17f
      protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
          if (!movedByPiston && this.getSignalForState(state) > 0) {
 diff --git a/net/minecraft/world/level/block/BaseRailBlock.java b/net/minecraft/world/level/block/BaseRailBlock.java
-index 1c7544a2c3a95c6309b4f5b9bf5d3faa9df0446a..449f8ee92651c655994a65d483ee0335205d7caa 100644
+index 683c2e8fae0543b09bef98be87e820ed8c891dca..3800dcdbed0c27864e16961ea3dcd8cd36f1f53c 100644
 --- a/net/minecraft/world/level/block/BaseRailBlock.java
 +++ b/net/minecraft/world/level/block/BaseRailBlock.java
-@@ -114,6 +114,23 @@ public abstract class BaseRailBlock extends Block implements SimpleWaterloggedBl
+@@ -113,6 +113,23 @@ public abstract class BaseRailBlock extends Block implements SimpleWaterloggedBl
          return new RailState(level, pos, state).place(level.hasNeighborSignal(pos), first, current).getState();
      }
  

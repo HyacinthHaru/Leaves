@@ -231,10 +231,10 @@ index 7cf34fc7ed2a9685cb25fc09f1916a36718ee687..cd151ec179e91ae68f72aace5bcd1e23
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index eb80bee1b52dfbfd58b118225595a014e7664079..0975ed371932217a825f326492c15f0dff6bda6f 100644
+index b984a98e9dec69cd7e80fdab67cc211e6b2c8e21..024131b408d4b037d1473a553992cf289d25c037 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
-@@ -1414,6 +1414,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -1437,6 +1437,13 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
                      }
                  } else {
                      this.removePlayer(player);
@@ -686,7 +686,7 @@ index 8a8f874edaebdbeb284be3ebeee988a90328ff51..1b9c26743f9e5eae707bdcb7aca07f68
          return switch (this.getStatus()) {
              case IN_WATER, UNDER_WATER, UNDER_FLOWING_WATER -> SoundEvents.BOAT_PADDLE_WATER;
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 08a4311adcba2b66f47e1e613fd73ff1312d5d97..6456796b755ff7e6c50f4874659e074335b3ef59 100644
+index 2393c85475c82b18bf8a5a03bb79a1f45046bc9c..e1760cf7e571313783f6156090d9aa2b1237c860 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
 @@ -400,6 +400,7 @@ public abstract class AbstractContainerMenu {

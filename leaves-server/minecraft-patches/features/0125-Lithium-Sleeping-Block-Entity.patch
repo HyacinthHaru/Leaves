@@ -144,7 +144,7 @@ index 3ac04aad95d7f4c892868644aeebe71bd45ada21..5de0c9fd3ec9d5e3212a1e2239c4a965
  
      public void checkDespawn() {
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 11fb140fea5649077033884252f4eb165abea527..7d2d44e5af6b6372b223e678f23f98a837f5c43b 100644
+index 4d236426db5a3ec922f06c30bd31957d62781695..562e6e20e8ee3c90111c5578e0978947b3035e77 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
 @@ -36,8 +36,12 @@ import net.minecraft.world.level.storage.ValueInput;
@@ -161,7 +161,7 @@ index 11fb140fea5649077033884252f4eb165abea527..7d2d44e5af6b6372b223e678f23f98a8
      private static final EntityDataAccessor<ItemStack> DATA_ITEM = SynchedEntityData.defineId(ItemEntity.class, EntityDataSerializers.ITEM_STACK);
      private static final float FLOAT_HEIGHT = 0.1F;
      public static final float EYE_HEIGHT = 0.2125F;
-@@ -530,6 +534,25 @@ public class ItemEntity extends Entity implements TraceableEntity {
+@@ -531,6 +535,25 @@ public class ItemEntity extends Entity implements TraceableEntity {
      }
  
      public void setItem(final ItemStack itemStack) {
@@ -187,7 +187,7 @@ index 11fb140fea5649077033884252f4eb165abea527..7d2d44e5af6b6372b223e678f23f98a8
          this.getEntityData().set(DATA_ITEM, itemStack);
          this.despawnRate = this.level().paperConfig().entities.spawning.altItemDespawnRate.enabled ? this.level().paperConfig().entities.spawning.altItemDespawnRate.items.getOrDefault(itemStack.getItem(), this.level().paperConfig().entities.spawning.itemDespawnRate) : this.level().paperConfig().entities.spawning.itemDespawnRate; // Paper - Alternative item-despawn-rate
      }
-@@ -602,4 +625,77 @@ public class ItemEntity extends Entity implements TraceableEntity {
+@@ -603,4 +626,77 @@ public class ItemEntity extends Entity implements TraceableEntity {
      public MoveSimulationType getMoveSimulationType() {
          return MoveSimulationType.SERVER_AND_CLIENT;
      }
@@ -295,7 +295,7 @@ index 9019760c5e8d49ae1a8c915c54fcc996e4939393..26c82ac393f55b6a271c86f98528be42
 +    // Leaves end - Lithium Sleeping Block Entity
  }
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 773c586da3db58715e871f6b3c794b62fe2eda59..964acfc903e18cd7d4f035d9573a907dda92e4f0 100644
+index 22736daba1282efd38019bb194b0d9f455f725fd..21a124782f4f061a0e9e1abe770517a562594d70 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
 @@ -933,6 +933,7 @@ public abstract class AbstractContainerMenu {
