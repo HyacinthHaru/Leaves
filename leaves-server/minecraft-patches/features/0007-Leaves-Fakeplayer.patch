@@ -366,7 +366,7 @@ index c531d9fcc720010986ce7e97d4d6bb4801040a1d..3f11fabc3a9beb8942f5f26236dc0bbc
          boolean stateLocked = true; try { this.stateLock.lock(); // Paper - Fix GameProfileCache concurrency
          CachedUserNameToIdResolver.GameProfileInfo profileInfo = this.profilesByName.get(userName);
 diff --git a/net/minecraft/server/players/NameAndId.java b/net/minecraft/server/players/NameAndId.java
-index fb2c627a74e37f1270274d93d87f1262547dfd59..07e755ecbf55a18b63407483f91be88b4e3e4a93 100644
+index fb2c627a74e37f1270274d93d87f1262547dfd59..858c0b204e12cf617af5213e7d01365be2054f85 100644
 --- a/net/minecraft/server/players/NameAndId.java
 +++ b/net/minecraft/server/players/NameAndId.java
 @@ -8,18 +8,22 @@ import java.util.UUID;
@@ -382,7 +382,7 @@ index fb2c627a74e37f1270274d93d87f1262547dfd59..07e755ecbf55a18b63407483f91be88b
  
      public NameAndId(final GameProfile profile) {
 -        this(profile.id(), profile.name());
-+        this(profile.id(), profile.name(), com.google.common.collect.Iterables.getFirst(profile.properties().get("is_bot"), "false").equals("true")); // Leaves - fakeplayer
++        this(profile.id(), profile.name(), "true".equals(com.google.common.collect.Iterables.getFirst(profile.properties().get("is_bot"), new com.mojang.authlib.properties.Property("is_bot", "false")).value())); // Leaves - fakeplayer
      }
  
      public NameAndId(final com.mojang.authlib.services.response.NameAndId profile) {

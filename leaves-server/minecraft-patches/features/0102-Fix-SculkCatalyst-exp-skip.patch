@@ -5,7 +5,7 @@ Subject: [PATCH] Fix SculkCatalyst exp skip
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index ecae04ec63d47bfdb3e5c2b48b1d157ce8cb010b..b3aaf062c63c11ff76c36b85a5fca9a542389571 100644
+index 59a1f960b20cf13f1b038af1a73f153dd9fb6ece..d60804d706c18d5b35952d55045bae89defb02fc 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -1275,7 +1275,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -34,7 +34,7 @@ index ecae04ec63d47bfdb3e5c2b48b1d157ce8cb010b..b3aaf062c63c11ff76c36b85a5fca9a5
          AABB aabb = new AABB(this.blockPosition()).inflate(32.0, 10.0, 32.0);
          this.level()
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index c90c0406f822343b250293f2c1ea8998b7ed71a9..042ed9ff786fe7d877ef1951cc3ba29969990fe7 100644
+index df2fc17217647ce8279fd6d8ddc94496590faab3..8ec84a96ee26e295870a0d9f5455ff7612acb0a5 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -295,6 +295,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin

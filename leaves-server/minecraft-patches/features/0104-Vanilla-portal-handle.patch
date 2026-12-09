@@ -5,10 +5,10 @@ Subject: [PATCH] Vanilla portal handle
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 7249b5188fd208b1ee63e154ce7663f3e1600edb..b23a5476c6d81e327bdc76aee2f5934fa66e973e 100644
+index e1de3e8093ab1e45c53c839390455ead942ee6a3..31ab1e3398b5491faf4b482aeff9449798d258fd 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -886,6 +886,7 @@ public abstract class Entity
+@@ -885,6 +885,7 @@ public abstract class Entity
  
      // CraftBukkit start
      public void postTick() {
@@ -16,7 +16,7 @@ index 7249b5188fd208b1ee63e154ce7663f3e1600edb..b23a5476c6d81e327bdc76aee2f5934f
          // No clean way to break out of ticking once the entity has been copied to a new world, so instead we move the portalling later in the tick cycle
          if (!(this instanceof ServerPlayer) && this.isAlive()) { // Paper - don't attempt to teleport dead entities
              this.handlePortal();
-@@ -907,7 +908,7 @@ public abstract class Entity
+@@ -906,7 +907,7 @@ public abstract class Entity
              this.boardingCooldown--;
          }
  

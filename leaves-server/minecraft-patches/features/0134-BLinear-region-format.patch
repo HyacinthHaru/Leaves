@@ -89,7 +89,7 @@ index c4259281647652a9ae5a5dd8ddaa92b8131b0fe9..9a7f8c778682b9f3618c438748ca2458
              if (access.hasWorldData()) {
                  Dynamic<?> levelDataUnfixed;
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 3c2a97f89142378f3454eadc6a2411cdd91a18c7..18ec119077495b327465761e6affdcdb72ed5c9a 100644
+index 7a7178be3ab97628494669e8f1defa070b10d7c3..2f628b5c00927bd7194e3137e6d3ab9148ab3d49 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1060,6 +1060,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa

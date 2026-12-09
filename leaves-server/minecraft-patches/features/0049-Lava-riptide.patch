@@ -5,7 +5,7 @@ Subject: [PATCH] Lava riptide
 
 
 diff --git a/net/minecraft/world/item/TridentItem.java b/net/minecraft/world/item/TridentItem.java
-index 078ebe71a4a5648eb3152e218cd4bb7d99f6a6c9..586d35c63ce930cb1f8ddef3ab42dafae64b2443 100644
+index 50be444f616697247367dee443e17cc1a1ce3c98..e151826a0c189ab79cb2cbff1935fd27e8425520 100644
 --- a/net/minecraft/world/item/TridentItem.java
 +++ b/net/minecraft/world/item/TridentItem.java
 @@ -71,7 +71,7 @@ public class TridentItem extends Item implements ProjectileItem {

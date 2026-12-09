@@ -111,10 +111,10 @@ index 99449ab429ce545cf8f6f72bd1baad83b1461365..b3585aee0393142366e583fc2c8fb207
  
      int getContainerSize();
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 3ac04aad95d7f4c892868644aeebe71bd45ada21..5de0c9fd3ec9d5e3212a1e2239c4a9657d2c0add 100644
+index 03a691b53102447878792f7edd57f90084ce3be7..48ef827ea82c6480098cfd56809f46844b97665c 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -322,7 +322,7 @@ public abstract class Entity
+@@ -321,7 +321,7 @@ public abstract class Entity
      private static final EntityDataAccessor<Boolean> DATA_NO_GRAVITY = SynchedEntityData.defineId(Entity.class, EntityDataSerializers.BOOLEAN);
      protected static final EntityDataAccessor<Pose> DATA_POSE = SynchedEntityData.defineId(Entity.class, EntityDataSerializers.POSE);
      public static final EntityDataAccessor<Integer> DATA_TICKS_FROZEN = SynchedEntityData.defineId(Entity.class, EntityDataSerializers.INT);
@@ -123,7 +123,7 @@ index 3ac04aad95d7f4c892868644aeebe71bd45ada21..5de0c9fd3ec9d5e3212a1e2239c4a965
      private final VecDeltaCodec packetPositionCodec = new VecDeltaCodec();
      public boolean needsSync;
      public boolean syncPosition;
-@@ -5321,6 +5321,19 @@ public abstract class Entity
+@@ -5312,6 +5312,19 @@ public abstract class Entity
              this.setBoundingBox(this.makeBoundingBox());
          }
          // Paper end - Block invalid positions and bounding box

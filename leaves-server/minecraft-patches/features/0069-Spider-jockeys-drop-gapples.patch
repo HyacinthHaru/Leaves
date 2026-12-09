@@ -5,24 +5,15 @@ Subject: [PATCH] Spider jockeys drop gapples
 
 
 diff --git a/net/minecraft/world/entity/monster/skeleton/Skeleton.java b/net/minecraft/world/entity/monster/skeleton/Skeleton.java
-index 62645788b749d199c2883a907708ea8203a55351..1a8a216062c7bbbd7420275d2311ee44b69dcf42 100644
+index 62645788b749d199c2883a907708ea8203a55351..15a3277a41eb2e512f6073439e3853ff30625194 100644
 --- a/net/minecraft/world/entity/monster/skeleton/Skeleton.java
 +++ b/net/minecraft/world/entity/monster/skeleton/Skeleton.java
-@@ -91,4 +91,25 @@ public class Skeleton extends AbstractSkeleton {
+@@ -91,4 +91,16 @@ public class Skeleton extends AbstractSkeleton {
      protected SoundEvent getStepSound() {
          return SoundEvents.SKELETON_STEP;
      }
 +
 +    // Leaves start - spider jockeys drop gapples
-+    @Override
-+    protected void dropCustomDeathLoot(final net.minecraft.server.level.ServerLevel level, final DamageSource source, final boolean playerKilled) {
-+        super.dropCustomDeathLoot(level, source, playerKilled);
-+        if (source.getEntity() instanceof net.minecraft.world.entity.monster.Creeper creeper && creeper.isPowered() && !creeper.droppedSkulls) {
-+            creeper.droppedSkulls = true;
-+            this.spawnAtLocation(level, net.minecraft.world.item.Items.SKELETON_SKULL);
-+        }
-+    }
-+
 +    @Override
 +    protected void dropFromLootTable(final net.minecraft.server.level.ServerLevel level, final DamageSource source, final boolean playerKilled) {
 +        super.dropFromLootTable(level, source, playerKilled);

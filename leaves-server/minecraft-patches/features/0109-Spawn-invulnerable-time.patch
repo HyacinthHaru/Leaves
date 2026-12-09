@@ -5,7 +5,7 @@ Subject: [PATCH] Spawn invulnerable time
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index b3aaf062c63c11ff76c36b85a5fca9a542389571..9cccd027f82004ef5e082fe86e1bae286ff15226 100644
+index d60804d706c18d5b35952d55045bae89defb02fc..8f58ae55e12f2291da217dd6fd605c8f9749ad76 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -253,6 +253,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc

@@ -5,7 +5,7 @@ Subject: [PATCH] RNG Fishing
 
 
 diff --git a/net/minecraft/world/entity/projectile/FishingHook.java b/net/minecraft/world/entity/projectile/FishingHook.java
-index 1d8fec706e506882904e87da703f6a812b977e72..a3c5aba4cfaec4682f7545c09168061eab00b965 100644
+index b4649b1111b1fc45423b78863e92e8caffcd7687..2ba3f6b5dc19939f28477911e1e9e25e2a3197db 100644
 --- a/net/minecraft/world/entity/projectile/FishingHook.java
 +++ b/net/minecraft/world/entity/projectile/FishingHook.java
 @@ -523,7 +523,7 @@ public class FishingHook extends Projectile {

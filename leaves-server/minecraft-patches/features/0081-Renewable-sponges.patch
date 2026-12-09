@@ -5,7 +5,7 @@ Subject: [PATCH] Renewable sponges
 
 
 diff --git a/net/minecraft/world/entity/monster/Guardian.java b/net/minecraft/world/entity/monster/Guardian.java
-index af57acaf42431026544cd14b25623b15e40108aa..fa90bc44684ff06c10cf9d639a32372625979500 100644
+index 46771cb4d6c0ca04066670749b8249d2b62fd625..a333e926c84acd9a1b45e7eb760ff6f65401bfbe 100644
 --- a/net/minecraft/world/entity/monster/Guardian.java
 +++ b/net/minecraft/world/entity/monster/Guardian.java
 @@ -439,6 +439,28 @@ public class Guardian extends Monster {

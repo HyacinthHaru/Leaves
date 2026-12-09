@@ -5,7 +5,7 @@ Subject: [PATCH] Make Item tick vanilla
 
 
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index d529f66ee9110025e29cfb469775b288c8682d6b..11fb140fea5649077033884252f4eb165abea527 100644
+index 7274cbdbaddf2f89984cd238d4b1f51e1bb5f817..4d236426db5a3ec922f06c30bd31957d62781695 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
 @@ -127,6 +127,9 @@ public class ItemEntity extends Entity implements TraceableEntity {

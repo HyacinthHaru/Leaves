@@ -5,7 +5,7 @@ Subject: [PATCH] Vanilla player display name
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 274b3008a4ff25082dae68bf2a3d7f8b599bfd86..ecae04ec63d47bfdb3e5c2b48b1d157ce8cb010b 100644
+index 20a2c76b075aeaf2a13573f0935219a8a31d1afd..59a1f960b20cf13f1b038af1a73f153dd9fb6ece 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -498,7 +498,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc

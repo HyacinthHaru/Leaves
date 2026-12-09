@@ -6,7 +6,7 @@ Subject: [PATCH] Avoid Class#isAssignableFrom call in ClassInstanceMultiMap
 This patch is Powered by Gale(https://github.com/GaleMC/Gale)
 
 diff --git a/net/minecraft/util/ClassInstanceMultiMap.java b/net/minecraft/util/ClassInstanceMultiMap.java
-index 021457d7676356ee9d5c7ba174206ba190adc1eb..c8ddd598cdd83024e071efdf3e1a2f32091eb915 100644
+index 9dccf5f81cb3de7ee9a009ac57545121a6ef61ec..979e8d09dbefee73b843c7c721078d7388757285 100644
 --- a/net/minecraft/util/ClassInstanceMultiMap.java
 +++ b/net/minecraft/util/ClassInstanceMultiMap.java
 @@ -55,12 +55,24 @@ public class ClassInstanceMultiMap<T> extends AbstractCollection<T> {

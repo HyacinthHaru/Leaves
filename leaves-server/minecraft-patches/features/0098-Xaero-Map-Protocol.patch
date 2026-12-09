@@ -5,7 +5,7 @@ Subject: [PATCH] Xaero Map Protocol
 
 
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index ca356cb238f280bf96c49c72565e685a8da31a05..3336f652e28f86eacd5681e20eb6ace3a39faae3 100644
+index 91e2dc1f8c0354cc4f10535311ca2ee70ee72567..429321af5e1083f92696c62a9b5b940ba679e9f0 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -1218,6 +1218,7 @@ public abstract class PlayerList {

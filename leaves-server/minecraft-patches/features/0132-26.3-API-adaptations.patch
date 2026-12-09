@@ -9,7 +9,7 @@ mechanical EntityType->EntityTypes / knockback / login-packet adaptations that
 used to live here have been folded back into their owning feature patches.
 
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index cf2c0ccce19f6108884405d551edd6fb1cb2c19d..1a8543b3fc8da6f90b928a7e419f195fe65b8049 100644
+index 140a4cc79b0da2ea48b081d19acbc647231a9a93..08eaa31030cdbf9a2c7b2ed41f78a373c625048f 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
 @@ -970,7 +970,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
@@ -22,7 +22,7 @@ index cf2c0ccce19f6108884405d551edd6fb1cb2c19d..1a8543b3fc8da6f90b928a7e419f195f
          // Paper start - ignore and warn about illegal addEntity calls instead of crashing server
          if (!entity.valid || entity.level() != this.level || this.entityMap.containsKey(entity.getId())) {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 612462da9e38c1fd6ee253b4c0992bbc88df3d45..cbfbeb51461cf51d7863fac0cb53a389e9042ea4 100644
+index 5fc9becf51223b2d719deacdfd939cca2b860183..ca19d5bbb563f946f42ba91a0f2197535ca04c2e 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -194,7 +194,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -35,7 +35,7 @@ index 612462da9e38c1fd6ee253b4c0992bbc88df3d45..cbfbeb51461cf51d7863fac0cb53a389
      public final io.papermc.paper.world.saveddata.PaperLevelOverrides serverLevelData; // Paper - type
      private final EntityTickList entityTickList = new EntityTickList();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 9cccd027f82004ef5e082fe86e1bae286ff15226..cb1fea9270d6aeb26c00b0e0e7998a7795112429 100644
+index 8f58ae55e12f2291da217dd6fd605c8f9749ad76..3a2c76b5ce3de385ec582c389dcc0df078ce3922 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -259,7 +259,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -47,19 +47,6 @@ index 9cccd027f82004ef5e082fe86e1bae286ff15226..cb1fea9270d6aeb26c00b0e0e7998a77
      public boolean seenCredits = false;
      protected ServerRecipeBook recipeBook; // Leaves - not final and private -> protected
      private @Nullable Vec3 levitationStartPos;
-diff --git a/net/minecraft/world/entity/monster/Creeper.java b/net/minecraft/world/entity/monster/Creeper.java
-index ab9b0fd32769129020f696673f7b5ca0c7969d32..a1590f3b0bbed76bb93676c349509273aeba1330 100644
---- a/net/minecraft/world/entity/monster/Creeper.java
-+++ b/net/minecraft/world/entity/monster/Creeper.java
-@@ -54,7 +54,7 @@ public class Creeper extends Monster {
-     public int swell;
-     public int maxSwell = 30;
-     public int explosionRadius = 3;
--    private boolean droppedSkulls;
-+    public boolean droppedSkulls; // Leaves - 26.2 dropped AT
-     public @Nullable Entity entityIgniter; // CraftBukkit
- 
-     public Creeper(final EntityType<? extends Creeper> type, final Level level) {
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
 index 8e40e53d52440582f472e4a6b95fd244d819011c..b377b5d406b815562cdbf35a775f88c7b5f5be06 100644
 --- a/net/minecraft/world/entity/player/Player.java

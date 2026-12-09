@@ -26,7 +26,7 @@ This patch is Powered by CrystalCarpetAddition(https://github.com/Crystal0404/Cr
  */
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 34ab9e2e053a9749dfeeeef4a5682eb91871da62..3ac04aad95d7f4c892868644aeebe71bd45ada21 100644
+index 31ab1e3398b5491faf4b482aeff9449798d258fd..03a691b53102447878792f7edd57f90084ce3be7 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -203,7 +203,7 @@ public abstract class Entity
@@ -38,7 +38,7 @@ index 34ab9e2e053a9749dfeeeef4a5682eb91871da62..3ac04aad95d7f4c892868644aeebe71b
  
      public org.bukkit.craftbukkit.entity.CraftEntity getBukkitEntity() {
          if (this.bukkitEntity == null) {
-@@ -4263,7 +4263,7 @@ public abstract class Entity
+@@ -4255,7 +4255,7 @@ public abstract class Entity
  
      public @Nullable Entity teleport(TeleportTransition transition) { // Paper - remove param final
          // Paper start - Fix item duplication and teleport issues
@@ -47,7 +47,7 @@ index 34ab9e2e053a9749dfeeeef4a5682eb91871da62..3ac04aad95d7f4c892868644aeebe71b
              LOGGER.warn("Illegal Entity Teleport {} to {}:{}", this, transition.newLevel(), transition.position(), new Throwable());
              return null;
          }
-@@ -4380,7 +4380,7 @@ public abstract class Entity
+@@ -4372,7 +4372,7 @@ public abstract class Entity
          newEntity.restoreFrom(this);
          this.removeAfterChangingDimensions();
          newEntity.teleportSetPosition(PositionMoveRotation.of(this), PositionMoveRotation.of(transition), transition.relatives());
@@ -56,7 +56,7 @@ index 34ab9e2e053a9749dfeeeef4a5682eb91871da62..3ac04aad95d7f4c892868644aeebe71b
  
          for (Entity newPassenger : newPassengers) {
              newPassenger.startRiding(newEntity, true, false);
-@@ -4517,6 +4517,7 @@ public abstract class Entity
+@@ -4509,6 +4509,7 @@ public abstract class Entity
      }
  
      public boolean canTeleport(final Level from, final Level to) {

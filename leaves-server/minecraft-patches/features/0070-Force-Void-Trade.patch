@@ -111,7 +111,7 @@ index ed4b23115f07f066c0c6c72add30e64fd36387d4..32adfe72e7a54cccd53b00b4dc55e421
                  this.openTradingScreen(player, this.getDisplayName(), 1);
              }
 diff --git a/net/minecraft/world/inventory/MerchantMenu.java b/net/minecraft/world/inventory/MerchantMenu.java
-index bffda8642e37cac39784ce87594ff59dd8dab24a..94213337652ffb167ed949f8f4cd7016cdae57f4 100644
+index ff7d30a33c5068b705319e2443e522fc0f43f51f..36816368dd7d4950959e91c2103fad98c75e6b01 100644
 --- a/net/minecraft/world/inventory/MerchantMenu.java
 +++ b/net/minecraft/world/inventory/MerchantMenu.java
 @@ -26,7 +26,7 @@ public class MerchantMenu extends AbstractContainerMenu {

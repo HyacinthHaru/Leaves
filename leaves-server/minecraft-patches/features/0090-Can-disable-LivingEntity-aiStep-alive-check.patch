@@ -5,7 +5,7 @@ Subject: [PATCH] Can disable LivingEntity aiStep alive check
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 1c346585bf186bb83e0da4463fe818c85b3ab851..c90c0406f822343b250293f2c1ea8998b7ed71a9 100644
+index efa435a3b38e77378fa2bd738488a72d33b603db..df2fc17217647ce8279fd6d8ddc94496590faab3 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -3473,7 +3473,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin

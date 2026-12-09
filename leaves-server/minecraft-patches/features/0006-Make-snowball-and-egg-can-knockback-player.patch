@@ -4,26 +4,6 @@ Date: Fri, 28 Jan 2022 18:34:29 +0800
 Subject: [PATCH] Make snowball and egg can knockback player
 
 
-diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-index 87156c4defb83082ffcade1a89a911de0114d6f3..c8c1a1d93afec80a84f24d6d2c94ac584072e765 100644
---- a/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-+++ b/net/minecraft/world/entity/projectile/throwableitemprojectile/Snowball.java
-@@ -32,4 +32,15 @@ public class Snowball extends ThrowableBallProjectile {
-     protected int getDamage(final EntityHitResult hitResult) {
-         return hitResult.getEntity() instanceof Blaze ? 3 : 0;
-     }
-+
-+    // Leaves start - make snowball can knockback player
-+    @Override
-+    protected void onHitEntity(final EntityHitResult hitResult) {
-+        super.onHitEntity(hitResult);
-+        if (org.leavesmc.leaves.LeavesConfig.modify.snowballAndEggCanKnockback && hitResult.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
-+            player.hurt(this.damageSources().thrown(this, this.getOwner()), 0.0000001F);
-+            player.knockback(0.4000000059604645D, this.getX() - player.getX(), this.getZ() - player.getZ(), this.damageSources().thrown(this, this.getOwner()), 0.0F, this, io.papermc.paper.event.entity.EntityKnockbackEvent.Cause.DAMAGE);
-+        }
-+    }
-+    // Leaves end - make snowball can knockback player
- }
 diff --git a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java b/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
 index 1d5449090d0649cb03cf87a0175aebedded20132..c4b4ea2a3a00d00b0c1da0be8fe4c781f2335b25 100644
 --- a/net/minecraft/world/entity/projectile/throwableitemprojectile/ThrownEgg.java
