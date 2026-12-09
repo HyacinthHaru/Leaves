@@ -19,7 +19,7 @@ index e9dffb37c736731eb26a89c4befbdf55f3155b2a..fa26a5c3707f878aadd3bac602801641
  
      @Override
 diff --git a/net/minecraft/commands/arguments/selector/EntitySelector.java b/net/minecraft/commands/arguments/selector/EntitySelector.java
-index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e271618141a23c 100644
+index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..4e5a41982b19a53582a0ca11b23faad06fcd2e9a 100644
 --- a/net/minecraft/commands/arguments/selector/EntitySelector.java
 +++ b/net/minecraft/commands/arguments/selector/EntitySelector.java
 @@ -138,13 +138,14 @@ public class EntitySelector {
@@ -38,7 +38,7 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e27161
                      if (entity.getType().isEnabled(sender.enabledFeatures())) {
                          return Stream.of(entity);
                      }
-@@ -159,7 +160,7 @@ public class EntitySelector {
+@@ -159,10 +160,11 @@ public class EntitySelector {
              if (this.currentEntity) {
                  Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, null);
                  Entity currentEntity = sender.entity();
@@ -47,14 +47,10 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e27161
              }
  
              Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, sender.enabledFeatures());
-@@ -176,6 +177,7 @@ public class EntitySelector {
-                 }
-             }
- 
-+            result.removeIf(entity -> entity instanceof org.leavesmc.leaves.replay.ServerPhotographer); // Leaves - skip photographer
-             List<Entity> entities = this.sortAndLimit(pos, result);
-             return entities.stream();
-         }
++            predicate = ((Predicate<Entity>) entity -> !(entity instanceof org.leavesmc.leaves.replay.ServerPhotographer)).and(predicate); // Leaves - skip photographer
+             List<Entity> result = new ObjectArrayList<>();
+             if (this.isWorldLimited()) {
+                 if (!(sender.level() instanceof ServerLevel serverLevel)) {
 @@ -202,13 +204,14 @@ public class EntitySelector {
          MinecraftServer server = sender.getServer();
          if (this.playerName != null) {
@@ -71,7 +67,7 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e27161
                      if (entity.getType().isEnabled(sender.enabledFeatures())) {
                          return List.of(entity);
                      }
-@@ -222,7 +225,7 @@ public class EntitySelector {
+@@ -222,10 +225,11 @@ public class EntitySelector {
              AABB absoluteAabb = this.getAbsoluteAabb(pos);
              if (this.currentEntity) {
                  Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, null);
@@ -80,14 +76,10 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e27161
              }
  
              Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, sender.enabledFeatures());
-@@ -235,6 +238,7 @@ public class EntitySelector {
-                 }
-             }
- 
-+            result.removeIf(entity -> entity instanceof org.leavesmc.leaves.replay.ServerPhotographer); // Leaves - skip photographer
-             return this.sortAndLimit(pos, result);
-         }
-     }
++            predicate = ((Predicate<Entity>) entity -> !(entity instanceof org.leavesmc.leaves.replay.ServerPhotographer)).and(predicate); // Leaves - skip photographer
+             List<Entity> result = new ObjectArrayList<>();
+             if (this.isWorldLimited()) {
+                 this.addEntities(result, sender.getLevel(), absoluteAabb, predicate);
 @@ -269,11 +273,13 @@ public class EntitySelector {
          MinecraftServer server = sender.getServer();
          if (this.playerName != null) {
@@ -102,7 +94,14 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..8dc8736ad6bf780d63ce0c4b01e27161
              return result == null ? List.of() : List.of(result);
          }
  
-@@ -287,11 +293,11 @@ public class EntitySelector {
+@@ -281,17 +287,17 @@ public class EntitySelector {
+         AABB absoluteAabb = this.getAbsoluteAabb(pos);
+         Predicate<Entity> predicate = this.getPredicate(pos, absoluteAabb, null);
+         if (this.currentEntity) {
+-            return sender.getEntity() instanceof ServerPlayer player && predicate.test(player) ? List.of(player) : List.of();
++            return sender.getEntity() instanceof ServerPlayer player && !(player instanceof org.leavesmc.leaves.replay.ServerPhotographer) && predicate.test(player) ? List.of(player) : List.of(); // Leaves - skip photographer
+         }
+ 
          int limit = this.getResultLimit();
          List<ServerPlayer> result;
          if (this.isWorldLimited()) {

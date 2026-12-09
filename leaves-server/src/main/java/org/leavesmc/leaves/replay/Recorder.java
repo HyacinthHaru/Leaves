@@ -94,7 +94,7 @@ public class Recorder extends Connection {
         metaData.singleplayer = false;
         metaData.serverName = recorderOption.serverName;
         metaData.date = startTime;
-        metaData.mcversion = SharedConstants.getCurrentVersion().name();
+        metaData.mcversion = SharedConstants.getCurrentVersion().id();
 
         // TODO start event
         this.savePacket(new ClientboundLoginFinishedPacket(photographer.getGameProfile(), java.util.UUID.randomUUID(), (byte) 0), ConnectionProtocol.LOGIN); // Leaves - 26.2: sessionId added

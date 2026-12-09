@@ -35,12 +35,14 @@ public class JadeCodec {
                     if (f != (int) f) {
                         buf.writeByte(3);
                         ByteBufCodecs.FLOAT.encode(buf, f);
-                    }
-                    int i = n.intValue();
-                    if (i <= Byte.MAX_VALUE - 20 && i >= 0) {
-                        buf.writeByte(i + 20);
                     } else {
-                        ByteBufCodecs.VAR_INT.encode(buf, i);
+                        int i = n.intValue();
+                        if (i <= Byte.MAX_VALUE - 20 && i > 0) {
+                            buf.writeByte(i + 20);
+                        } else {
+                            buf.writeByte(2);
+                            ByteBufCodecs.VAR_INT.encode(buf, i);
+                        }
                     }
                 }
                 case String s -> {

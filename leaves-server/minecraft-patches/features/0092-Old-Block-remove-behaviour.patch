@@ -640,29 +640,26 @@ index 52eda38b5cf1d7e8278f19136c9e12cbc4a81db4..9da05b48377f0f8e257a4c394661f1f3
      protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
          Containers.updateNeighboursAfterDestroy(state, level, pos);
 diff --git a/net/minecraft/world/level/block/TripWireBlock.java b/net/minecraft/world/level/block/TripWireBlock.java
-index 51c5b039e5c4da0273077fe405ab1c3c377ceb23..9d8fc456a359574dd402aab3cf16a4ff09c0c22a 100644
+index 51c5b039e5c4da0273077fe405ab1c3c377ceb23..88a52802ff306f277e691e96572a88164ea2f36a 100644
 --- a/net/minecraft/world/level/block/TripWireBlock.java
 +++ b/net/minecraft/world/level/block/TripWireBlock.java
-@@ -96,9 +96,18 @@ public class TripWireBlock extends Block {
+@@ -96,6 +96,16 @@ public class TripWireBlock extends Block {
          }
      }
  
 +    // Leaves start - behaviour 1.21.1-
-     @Override
--    protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
++    @Override
 +    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-         if (io.papermc.paper.configuration.GlobalConfiguration.get().blockUpdates.disableTripwireUpdates) return; // Paper - prevent adjacent tripwires from updating
++        if (io.papermc.paper.configuration.GlobalConfiguration.get().blockUpdates.disableTripwireUpdates) return; // Paper - prevent adjacent tripwires from updating
 +        if (!isMoving && !state.is(newState.getBlock())) {
 +            this.updateSource(level, pos, state.setValue(POWERED, Boolean.TRUE));
 +        }
 +    }
 +    // Leaves end - behaviour 1.21.1-
 +
-+    @Override
-+    protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
-         if (!movedByPiston) {
-             this.updateSource(level, pos, state.setValue(POWERED, true));
-         }
+     @Override
+     protected void affectNeighborsAfterRemoval(final BlockState state, final ServerLevel level, final BlockPos pos, final boolean movedByPiston) {
+         if (io.papermc.paper.configuration.GlobalConfiguration.get().blockUpdates.disableTripwireUpdates) return; // Paper - prevent adjacent tripwires from updating
 diff --git a/net/minecraft/world/level/block/TripWireHookBlock.java b/net/minecraft/world/level/block/TripWireHookBlock.java
 index f9c499fd5e4cee06af1603859e745bb8aa5ce7e8..aecbe897bf2a0d8b316bf526a0c358b8211f9708 100644
 --- a/net/minecraft/world/level/block/TripWireHookBlock.java

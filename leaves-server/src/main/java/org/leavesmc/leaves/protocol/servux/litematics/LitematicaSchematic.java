@@ -37,7 +37,7 @@ import java.util.Optional;
 
 public record LitematicaSchematic(Map<String, SubRegion> subRegions, SchematicMetadata metadata) {
 
-    public static final int MINECRAFT_DATA_VERSION = SharedConstants.getProtocolVersion();
+    public static final int MINECRAFT_DATA_VERSION = SharedConstants.getCurrentVersion().dataVersion().version();
     public static final int SCHEMATIC_VERSION = 7;
 
     @NotNull
@@ -45,7 +45,7 @@ public record LitematicaSchematic(Map<String, SubRegion> subRegions, SchematicMe
     public static LitematicaSchematic readFromNBT(@NotNull CompoundTag nbt) {
         if (nbt.contains("Version")) {
             final int version = nbt.getIntOr("Version", -1);
-            final int minecraftDataVersion = nbt.contains("MinecraftDataVersion") ? nbt.getInt("MinecraftDataVersion").orElseThrow() : SharedConstants.getProtocolVersion();
+            final int minecraftDataVersion = nbt.contains("MinecraftDataVersion") ? nbt.getInt("MinecraftDataVersion").orElseThrow() : MINECRAFT_DATA_VERSION;
 
             if (version >= 1 && version <= SCHEMATIC_VERSION) {
                 SchematicMetadata metadata = SchematicMetadata.readFromNBT(nbt.getCompoundOrEmpty("Metadata"), version, minecraftDataVersion, FileType.LITEMATICA_SCHEMATIC);
@@ -189,6 +189,13 @@ public record LitematicaSchematic(Map<String, SubRegion> subRegions, SchematicMe
                 Identifier identifier = Identifier.tryParse(tag.getStringOr(tagName, ""));
                 if (identifier == null) {
                     continue;
+                }
+                if (registry == BuiltInRegistries.FLUID) {
+                    identifier = switch (identifier.toString()) {
+                        case "minecraft:flowing_water" -> Identifier.withDefaultNamespace("water");
+                        case "minecraft:flowing_lava" -> Identifier.withDefaultNamespace("lava");
+                        default -> identifier;
+                    };
                 }
                 Optional<Holder.Reference<T>> tReference = registry.get(identifier);
                 if (tReference.isEmpty()) {

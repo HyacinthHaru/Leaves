@@ -94,7 +94,7 @@ index fde0a0e4b2a3b2bd4f2ac893703c70dd55b1ddc2..b783d481062e0a590eeb3224e0ec88fc
          this.bits = bits;
          this.values = values;
 diff --git a/net/minecraft/world/level/chunk/PalettedContainer.java b/net/minecraft/world/level/chunk/PalettedContainer.java
-index b55561ece7d848f543cf825e96e9972dda0099d8..2ee74cd1b5a5d65a92de4b48d0d4de5f0cced535 100644
+index b55561ece7d848f543cf825e96e9972dda0099d8..70e50e0a4daed78c9f153b5d11697323b5814a53 100644
 --- a/net/minecraft/world/level/chunk/PalettedContainer.java
 +++ b/net/minecraft/world/level/chunk/PalettedContainer.java
 @@ -23,6 +23,22 @@ import net.minecraft.util.ZeroBitStorage;
@@ -166,7 +166,7 @@ index b55561ece7d848f543cf825e96e9972dda0099d8..2ee74cd1b5a5d65a92de4b48d0d4de5f
          try {
              final PalettedContainer.Data<T> data = this.data;
  
-@@ -537,13 +592,37 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
+@@ -537,13 +592,40 @@ public class PalettedContainer<T> implements PaletteResize<T>, PalettedContainer
  
      @Override
      public void count(final PalettedContainer.CountConsumer<T> output) {
@@ -201,6 +201,9 @@ index b55561ece7d848f543cf825e96e9972dda0099d8..2ee74cd1b5a5d65a92de4b48d0d4de5f
 +        short[] counts = new short[len];
 +        this.data.storage().getAll(i -> counts[i]++);
 +        for (int i = 0; i < counts.length; i++) {
++            if (counts[i] == 0) {
++                continue;
++            }
 +            T obj = this.data.palette().valueFor(i);
 +            if (obj != null) {
 +                output.accept(obj, counts[i]);
