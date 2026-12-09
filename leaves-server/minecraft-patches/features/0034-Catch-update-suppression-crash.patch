@@ -5,10 +5,10 @@ Subject: [PATCH] Catch update suppression crash
 
 
 diff --git a/net/minecraft/network/PacketProcessor.java b/net/minecraft/network/PacketProcessor.java
-index b39ed51f68907a6ff0f547e4b833265a63773090..0b591e26a485e5c76dcd71bbad26ab5e235a1a7e 100644
+index b39ed51f68907a6ff0f547e4b833265a63773090..cd25e9fef2e21d6dfe9a2a243c00faf052f7aade 100644
 --- a/net/minecraft/network/PacketProcessor.java
 +++ b/net/minecraft/network/PacketProcessor.java
-@@ -99,7 +99,20 @@ public class PacketProcessor implements AutoCloseable {
+@@ -99,7 +99,21 @@ public class PacketProcessor implements AutoCloseable {
              if (this.listener.shouldHandleMessage(this.packet)) {
                  try {
                      this.packet.handle(this.listener);
@@ -24,16 +24,17 @@ index b39ed51f68907a6ff0f547e4b833265a63773090..0b591e26a485e5c76dcd71bbad26ab5e
 +                            exception.providePlayer(gamePacketListener.player);
 +                        }
 +                        exception.consume();
++                        return;
 +                    }
 +                    // Leaves end - update suppression crash fix
                      if (e instanceof ReportedException re && re.getCause() instanceof OutOfMemoryError) {
                          throw PacketUtils.makeReportedException(e, (Packet<? extends T>)this.packet, this.listener);
                      }
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 376b3a9c581892d478bc1a70725d25b0402aea67..07008ef430c146129ad60abe3f9f26f01a8b6dc7 100644
+index 376b3a9c581892d478bc1a70725d25b0402aea67..557a02539bbc51743b8efaa1e468d0925142a181 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1817,7 +1817,16 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1817,10 +1817,20 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
  
              try {
                  level.tick(haveTime);
@@ -42,16 +43,23 @@ index 376b3a9c581892d478bc1a70725d25b0402aea67..07008ef430c146129ad60abe3f9f26f0
 +                exception.provideLevel(level);
 +                exception.consume();
              } catch (Throwable t) {
+-                CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
+-                level.fillReportDetails(report);
+-                throw new ReportedException(report);
 +                if (t.getCause() instanceof org.leavesmc.leaves.util.UpdateSuppressionException exception) {
 +                    exception.provideLevel(level);
 +                    exception.consume();
++                } else {
++                    CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
++                    level.fillReportDetails(report);
++                    throw new ReportedException(report);
 +                }
 +                // Leaves end - update suppression crash fix
-                 CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
-                 level.fillReportDetails(report);
-                 throw new ReportedException(report);
+             }
+ 
+             profiler.pop();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 2dcbba2d1042fdc7aeafc09618e88921ea21a14a..9c12c5db518ad1fea9ba751230cb75a0bed7b4b4 100644
+index 9b62a82de8f88177e54b5f040e8aa5948848be48..ed39be7d6e5b1d3ce55ef5c5fbe568d8409c647c 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -913,6 +913,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -67,7 +75,7 @@ index 2dcbba2d1042fdc7aeafc09618e88921ea21a14a..9c12c5db518ad1fea9ba751230cb75a0
                                              if (throwable instanceof ThreadDeath) throw throwable; // Paper
                                              // Paper start - Prevent block entity and entity crashes
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index fff2d1be7c6a306f5398556da85dcbe4c9ca310b..274b3008a4ff25082dae68bf2a3d7f8b599bfd86 100644
+index b52db23c3c20ca3a971037083504b9a6c3e78a7d..20a2c76b075aeaf2a13573f0935219a8a31d1afd 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -962,6 +962,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -84,7 +92,7 @@ index fff2d1be7c6a306f5398556da85dcbe4c9ca310b..274b3008a4ff25082dae68bf2a3d7f8b
              CrashReport report = CrashReport.forThrowable(t, "Ticking player");
              CrashReportCategory category = report.addCategory("Player being ticked");
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 726eb5213f235ce831fc74cd0542cac7021ad6a6..dd31951eb6f92bb4ab0edf45b214b04a13006fcd 100644
+index bc5493f959b7d92b24f2d86e82916a07f67b0642..a0a94cdace83a276265b42bf010452fcaa39e9b3 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -1491,9 +1491,19 @@ public abstract class Entity

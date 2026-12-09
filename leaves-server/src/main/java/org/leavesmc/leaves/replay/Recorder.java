@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.DisconnectionDetails;
 import net.minecraft.network.protocol.BundlePacket;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
@@ -135,6 +136,18 @@ public class Recorder extends Connection {
 
     @Override
     public void flushChannel() {
+    }
+
+    @Override
+    public void disconnect(DisconnectionDetails details) {
+    }
+
+    @Override
+    public void disconnectNonBlocking(DisconnectionDetails details) {
+    }
+
+    @Override
+    public void handleDisconnectionOnShutdown() {
     }
 
     public void stop() {

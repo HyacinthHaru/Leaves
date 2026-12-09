@@ -129,6 +129,9 @@ public class LeavesServerConfigProvider extends ServerConfigProvider {
             .add("world-settings.*.seed-*")
             .add("feature-seeds")
             .add("seed-*")
+            .add("structure-seeds")
+            .add("entities.spawning.slime-chunk-seed")
+            .addAll(BASE_HIDDEN_PATHS)
             .addAll(getSystemPropertyList("spark.serverconfigs.hiddenpaths"));
 
         FILES = files.build();
