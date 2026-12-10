@@ -30,7 +30,7 @@ index 7eab7415ef613bb1863a43f343a594f1d5f73f6a..a63b6debe6e7fc3cf5c0b91f0a959b12
      private boolean disconnectionHandled;
      private int receivedPackets;
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 8a0aabcf8947cfd462c9c31362df78891bb536bc..172ea383687a29c09bc6b73e62197d94bbfbd38b 100644
+index fae6973731c43016fa8bf16dcf8c4b0255ada575..9851d2709e1ea7d119fa7e3271db79455c86c5b7 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -296,6 +296,8 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -75,7 +75,7 @@ index 8a0aabcf8947cfd462c9c31362df78891bb536bc..172ea383687a29c09bc6b73e62197d94
      }
  
      public void forceGameTimeSynchronization() {
-@@ -3074,6 +3079,16 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -3069,6 +3074,16 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          }
      }
  
@@ -306,7 +306,7 @@ index 66eb559b81796271727fe9bc735f331b2f712358..8368d2d6806355eb1bcb4159c600b7d1
                  ServerLevel.this.updateSleepingPlayerList();
              }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 1df6104787353d33f45f8c1596e3f91eb9678f71..9e69f103e4fb972948b3fdde44da1cb04945b518 100644
+index 4b60bc94e4e1fddac20c9d60b89e2005a920a24c..c4ea899a3297e72a7a8aa9378b26645c549079cf 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -240,7 +240,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -414,7 +414,7 @@ index fb2c627a74e37f1270274d93d87f1262547dfd59..858c0b204e12cf617af5213e7d01365b
  
      // Paper start - utility method for common conversion back to the game profile
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 25d66a0a261d3efe2c0acd96f13c0fe5fd04ce5a..a7e73d99ae4c4e47628dc511c9eef0f5a9574a0b 100644
+index 9d9275bd54a1e22a1ec1247c1f37aa986f66a680..a0de538e11f30e9757ee509a0e960c3d534b6196 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -249,6 +249,19 @@ public abstract class PlayerList {
@@ -686,10 +686,10 @@ index 8a8f874edaebdbeb284be3ebeee988a90328ff51..1b9c26743f9e5eae707bdcb7aca07f68
          return switch (this.getStatus()) {
              case IN_WATER, UNDER_WATER, UNDER_FLOWING_WATER -> SoundEvents.BOAT_PADDLE_WATER;
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 2393c85475c82b18bf8a5a03bb79a1f45046bc9c..e1760cf7e571313783f6156090d9aa2b1237c860 100644
+index 29170f3fcb0cf02059729fa2738e82bbb45dbdd8..7f4768d1994fcd9b6c077562503284add334bd05 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
-@@ -400,6 +400,7 @@ public abstract class AbstractContainerMenu {
+@@ -401,6 +401,7 @@ public abstract class AbstractContainerMenu {
  
      private void doClick(final int slotIndex, final int buttonNum, final ContainerInput containerInput, final Player player) {
          Inventory inventory = player.getInventory();
@@ -697,7 +697,7 @@ index 2393c85475c82b18bf8a5a03bb79a1f45046bc9c..e1760cf7e571313783f6156090d9aa2b
          if (containerInput == ContainerInput.QUICK_CRAFT) {
              int expectedStatus = this.quickcraftStatus;
              this.quickcraftStatus = getQuickcraftHeader(buttonNum);
-@@ -685,6 +686,22 @@ public abstract class AbstractContainerMenu {
+@@ -686,6 +687,22 @@ public abstract class AbstractContainerMenu {
          };
      }
  

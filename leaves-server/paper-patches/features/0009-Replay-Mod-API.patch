@@ -75,24 +75,6 @@ index 03b093417020590d4a44e60dde5b04978d725957..56d157683a775a594b54085494f98e87
      }
  
      @Override
-diff --git a/src/main/java/org/bukkit/craftbukkit/util/CraftMagicNumbers.java b/src/main/java/org/bukkit/craftbukkit/util/CraftMagicNumbers.java
-index 2c6137746c3bb545967c73de9311eb7d9cb80d10..b2baee3fe59a1a5b39e7e4ec1cfdc23964705d29 100644
---- a/src/main/java/org/bukkit/craftbukkit/util/CraftMagicNumbers.java
-+++ b/src/main/java/org/bukkit/craftbukkit/util/CraftMagicNumbers.java
-@@ -355,7 +355,12 @@ public final class CraftMagicNumbers implements UnsafeValues {
-             deserializedAdvancements.add(entry.advancement().toBukkit());
-         }
- 
--        MinecraftServer.getServer().getPlayerList().reloadAdvancementData();
-+        // Leaves start - only real players
-+        MinecraftServer.getServer().getPlayerList().realPlayers.forEach(player -> {
-+            player.getAdvancements().reload(MinecraftServer.getServer().getAdvancements());
-+            player.getAdvancements().flushDirty(player, false);
-+        });
-+        // Leaves end - only real players
-         return deserializedAdvancements;
-     }
- 
 diff --git a/src/main/java/org/bukkit/craftbukkit/util/LazyPlayerSet.java b/src/main/java/org/bukkit/craftbukkit/util/LazyPlayerSet.java
 index 15261d2e96347584e4baf65f12b336b73a68cd37..83af50de50a03e164d572f3c3466b6d0b42ed138 100644
 --- a/src/main/java/org/bukkit/craftbukkit/util/LazyPlayerSet.java

@@ -116,7 +116,7 @@ index ed15d9b2b8146400b8b8abaa79ffa1ee6d33b063..4e5a41982b19a53582a0ca11b23faad0
                      result.add(player);
                      if (result.size() >= limit) {
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index b79a44a31118a20a22af2943f5094165423d8ed4..7a7178be3ab97628494669e8f1defa070b10d7c3 100644
+index 1dbd93cc23d6c7d907d5ae4c4096e6618f82e392..4dd7837537c81c784cc469fecfcad7dfa8cf13c3 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1736,7 +1736,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -146,16 +146,7 @@ index b79a44a31118a20a22af2943f5094165423d8ed4..7a7178be3ab97628494669e8f1defa07
              // Paper start - Expand PlayerGameModeChangeEvent
              org.bukkit.event.player.PlayerGameModeChangeEvent event = player.setGameMode(gameType, org.bukkit.event.player.PlayerGameModeChangeEvent.Cause.DEFAULT_GAMEMODE, null);
              if (event == null || event.isCancelled()) {
-@@ -2349,7 +2349,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
-                 if (Thread.currentThread() != this.serverThread) return; // Paper
-                 // Paper start - we don't need to save everything, just advancements
-                 // this.getPlayerList().saveAll();
--                for (final ServerPlayer player : this.getPlayerList().getPlayers()) {
-+                for (final ServerPlayer player : this.getPlayerList().realPlayers) { // Leaves - only real players
-                     player.getAdvancements().save();
-                 }
-                 // Paper end - we don't need to save everything, just advancements
-@@ -2484,7 +2484,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -2479,7 +2479,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              PlayerList playerList = this.getPlayerList();
              UserWhiteList whiteList = playerList.getWhiteList();
  
@@ -340,7 +331,7 @@ index 85e27b0d50f266e997729e89d0ada634d1c0182e..76887c9d4357f6f6b0a69d4468422ca9
                  }
                  // Leaves end - skip
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 012c827b533afb3905a5b3bdb52449fc361783f1..35aa92e0093fc5ace5a6ec478ea872c62e30f579 100644
+index c8c2c9720c8eca0d3ce7c983307d382f8bbc792e..bacceacd2af15ea1e3b506f2ee16a88b927281e4 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -130,6 +130,7 @@ public abstract class PlayerList {
@@ -576,3 +567,12 @@ index 012c827b533afb3905a5b3bdb52449fc361783f1..35aa92e0093fc5ace5a6ec478ea872c6
          final io.papermc.paper.event.player.PlayerServerFullCheckEvent fullCheckEvent = new io.papermc.paper.event.player.PlayerServerFullCheckEvent(
              new com.destroystokyo.paper.profile.CraftPlayerProfile(nameAndId),
              io.papermc.paper.adventure.PaperAdventure.asAdventure(currentResult.message),
+@@ -1333,7 +1495,7 @@ public abstract class PlayerList {
+         // for (PlayerAdvancements playerAdvancements : this.advancements.values()) {
+         //     playerAdvancements.reload(this.server.getAdvancements());
+         // }
+-        for (ServerPlayer player : this.players) {
++        for (ServerPlayer player : this.realPlayers) { // Leaves - only real players
+             player.getAdvancements().save(); // Paper - save before reloading, so progress gained since the last save is not lost
+             player.getAdvancements().reload(this.server.getAdvancements());
+             player.getAdvancements().flushDirty(player, false); // CraftBukkit - trigger immediate flush of advancements

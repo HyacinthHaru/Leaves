@@ -37,7 +37,7 @@ index a814da0cbe4fcd238dd08a34327b251e38c0cc02..03d81507aab591ee0ab7735c9a39257b
          if (count > maxAllowedCount) {
              throw TOO_MANY_ITEMS.create(maxAllowedCount, prototypeItemStack.getDisplayName());
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index d841d087e2a67aded13ae5d4f22abea9586bc2c1..7e712903384336ac4943404c26272d10b9c8f5f8 100644
+index 5f7d461856245e54a69b4155dbac885ab51fe745..7c7e8cb8e286b85c1871ef2e35bec7274ea9cab9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -3197,7 +3197,7 @@ public class ServerGamePacketListenerImpl
@@ -123,7 +123,7 @@ index 073a3bbf1b1db7eac83cf35412543f370fa089ee..0f412551685a8ea76be3b389e0782e57
          if (diff > 0) {
              targetStack.grow(diff);
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 3c0993eab7c0de0ab537c2715d95fc225d1f17df..f6735bfd25eaf5d0aced1bae1fcf0afbcebcba41 100644
+index 0bada2b92200141e5a01e738400e0a82af3ea4a3..18647027d9d43aa2c4db0cffbae10d2360c003af 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
 @@ -271,10 +271,15 @@ public class ItemEntity extends Entity implements TraceableEntity {
@@ -225,10 +225,10 @@ index ae73be386c5e06342477b6a4ab5f52448da2f67d..3afc18f5a6cde904fb03ff57489c4d42
  
      default @Nullable SlotAccess getChestVehicleSlot(final int slot) {
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5bc82a059e 100644
+index 7f4768d1994fcd9b6c077562503284add334bd05..02a04916fa6297b5895c0074045f7269817bf2e5 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
-@@ -295,6 +295,14 @@ public abstract class AbstractContainerMenu {
+@@ -296,6 +296,14 @@ public abstract class AbstractContainerMenu {
          this.sendAllDataToRemote();
      }
  
@@ -243,7 +243,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
      private void updateDataSlotListeners(final int id, final int currentValue) {
          for (ContainerListener containerListener : this.containerListeners) {
              containerListener.dataChanged(this, id, currentValue);
-@@ -452,7 +460,7 @@ public abstract class AbstractContainerMenu {
+@@ -453,7 +461,7 @@ public abstract class AbstractContainerMenu {
                              && (this.quickcraftType == QUICKCRAFT_TYPE_CLONE || carriedItemStack.getCount() >= this.quickcraftSlots.size())
                              && this.canDragTo(slot)) {
                              int carry = slot.hasItem() ? slot.getItem().getCount() : 0;
@@ -252,7 +252,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
                              int newCount = Math.min(getQuickCraftPlaceCount(this.quickcraftSlots.size(), this.quickcraftType, source) + carry, maxSize);
                              remaining -= newCount - carry;
                              // slot.setByPlayer(source.copyWithCount(newCount));
-@@ -560,7 +568,7 @@ public abstract class AbstractContainerMenu {
+@@ -561,7 +569,7 @@ public abstract class AbstractContainerMenu {
                                  slot.setByPlayer(carried);
                              }
                          } else if (ItemStack.isSameItemSameComponents(clicked, carried)) {
@@ -261,7 +261,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
                              newCarried.ifPresent(itemsTaken -> {
                                  carried.grow(itemsTaken.getCount());
                                  slot.onTake(player, itemsTaken);
-@@ -621,7 +629,8 @@ public abstract class AbstractContainerMenu {
+@@ -622,7 +630,8 @@ public abstract class AbstractContainerMenu {
          } else if (containerInput == ContainerInput.CLONE && player.hasInfiniteMaterials() && this.getCarried().isEmpty() && slotIndex >= 0) {
              Slot slot = this.slots.get(slotIndex);
              if (slot.hasItem()) {
@@ -271,7 +271,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
              }
          } else if (containerInput == ContainerInput.THROW && this.getCarried().isEmpty() && slotIndex >= 0) {
              Slot slot = this.slots.get(slotIndex);
-@@ -656,15 +665,15 @@ public abstract class AbstractContainerMenu {
+@@ -657,15 +666,15 @@ public abstract class AbstractContainerMenu {
                  int step = buttonNum == 0 ? 1 : -1;
  
                  for (int pass = 0; pass < 2; pass++) {
@@ -290,7 +290,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
                                  carried.grow(removed.getCount());
                              }
                          }
-@@ -796,7 +805,7 @@ public abstract class AbstractContainerMenu {
+@@ -815,7 +824,7 @@ public abstract class AbstractContainerMenu {
              destSlot = endSlot - 1;
          }
  
@@ -299,7 +299,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
              while (!itemStack.isEmpty() && (backwards ? destSlot >= startSlot : destSlot < endSlot)) {
                  Slot slot = this.slots.get(destSlot);
                  ItemStack target = slot.getItem();
-@@ -897,7 +906,7 @@ public abstract class AbstractContainerMenu {
+@@ -916,7 +925,7 @@ public abstract class AbstractContainerMenu {
      public static boolean canItemQuickReplace(final @Nullable Slot slot, final ItemStack itemStack, final boolean ignoreSize) {
          boolean slotIsEmpty = slot == null || !slot.hasItem();
          return !slotIsEmpty && ItemStack.isSameItemSameComponents(itemStack, slot.getItem())
@@ -308,7 +308,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
              : slotIsEmpty;
      }
  
-@@ -905,7 +914,7 @@ public abstract class AbstractContainerMenu {
+@@ -924,7 +933,7 @@ public abstract class AbstractContainerMenu {
          return switch (quickCraftingType) {
              case 0 -> Mth.floor((float)itemStack.getCount() / quickCraftSlotsSize);
              case 1 -> 1;
@@ -317,7 +317,7 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
              default -> itemStack.getCount();
          };
      }
-@@ -928,7 +937,7 @@ public abstract class AbstractContainerMenu {
+@@ -947,7 +956,7 @@ public abstract class AbstractContainerMenu {
          for (int i = 0; i < container.getContainerSize(); i++) {
              ItemStack itemStack = container.getItem(i);
              if (!itemStack.isEmpty()) {
@@ -327,10 +327,10 @@ index 42fa47a2c17a4f4a622a44999a67295515119543..195df04b78136a6f9ccbd472a4fb2b5b
          }
  
 diff --git a/net/minecraft/world/inventory/MerchantContainer.java b/net/minecraft/world/inventory/MerchantContainer.java
-index 7c2ab4868dc5bed6a2e444975ef48c68e9a0b6cf..a3500c25b519d7bcff673212eb88d11cee564f53 100644
+index ecafc482ecef5d09bb6b8e8aba91f608f55c01f8..d19f64e2f925ad95065b02db81d474ccc99b08d0 100644
 --- a/net/minecraft/world/inventory/MerchantContainer.java
 +++ b/net/minecraft/world/inventory/MerchantContainer.java
-@@ -108,7 +108,7 @@ public class MerchantContainer implements Container {
+@@ -112,7 +112,7 @@ public class MerchantContainer implements Container {
      @Override
      public void setItem(final int slot, final ItemStack itemStack) {
          this.itemStacks.set(slot, itemStack);

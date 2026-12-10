@@ -295,10 +295,10 @@ index 9019760c5e8d49ae1a8c915c54fcc996e4939393..26c82ac393f55b6a271c86f98528be42
 +    // Leaves end - Lithium Sleeping Block Entity
  }
 diff --git a/net/minecraft/world/inventory/AbstractContainerMenu.java b/net/minecraft/world/inventory/AbstractContainerMenu.java
-index 22736daba1282efd38019bb194b0d9f455f725fd..21a124782f4f061a0e9e1abe770517a562594d70 100644
+index 02a04916fa6297b5895c0074045f7269817bf2e5..d97bcfc4734494f740927acda306f4185972225a 100644
 --- a/net/minecraft/world/inventory/AbstractContainerMenu.java
 +++ b/net/minecraft/world/inventory/AbstractContainerMenu.java
-@@ -933,6 +933,7 @@ public abstract class AbstractContainerMenu {
+@@ -952,6 +952,7 @@ public abstract class AbstractContainerMenu {
          }
  
          float totalPercent = 0.0F;
