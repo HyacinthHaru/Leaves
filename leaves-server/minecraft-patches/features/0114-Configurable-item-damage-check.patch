@@ -18,7 +18,7 @@ index 31ab1e3398b5491faf4b482aeff9449798d258fd..e218a45faf9cec6444fb6c63b2f5fb94
              if (this instanceof LivingEntity livingEntity && livingEntity.deathDropItems != null) {
                  // Paper start - Restore vanilla drops behavior
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index fef7858139f45cb1d90c84676c3c6bc55111ef41..19e06184161442534a8f11e04b9605d507a5b8d4 100644
+index 474a57dfbdabb1210d99ad3c9a657a5a1a8e4db8..1cfb927b4e777a161246f58ed1079dd7eddaba73 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
 @@ -164,7 +164,7 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
@@ -30,7 +30,7 @@ index fef7858139f45cb1d90c84676c3c6bc55111ef41..19e06184161442534a8f11e04b9605d5
                  ? DataResult.error(
                      () -> "Item stack damage " + itemStack.getDamageValue() + " was equal to or greater than maximum: " + itemStack.getMaxDamage()
                  )
-@@ -581,11 +581,11 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -591,11 +591,11 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
      }
  
      public int getDamageValue() {

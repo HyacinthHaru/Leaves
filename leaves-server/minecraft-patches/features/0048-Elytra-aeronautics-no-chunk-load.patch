@@ -27,7 +27,7 @@ index 024131b408d4b037d1473a553992cf289d25c037..140a4cc79b0da2ea48b081d19acbc647
  
          SectionPos oldSection = player.getLastSectionPos();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index ed39be7d6e5b1d3ce55ef5c5fbe568d8409c647c..85e27b0d50f266e997729e89d0ada634d1c0182e 100644
+index 56df789483aebf3356ba37a38d24757c8b87f697..94cd2b8311a3c1d9f3e10ba246e845f560f43800 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -940,6 +940,10 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -42,7 +42,7 @@ index ed39be7d6e5b1d3ce55ef5c5fbe568d8409c647c..85e27b0d50f266e997729e89d0ada634
              profiler.pop();
              } // Paper - option to disable ticking
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 2bda107b1a30443b559023f6a3192512b8f2f4b1..830f011bfe6503a2fd867df75220c4383b8fbd59 100644
+index cb5c1840f4227a1dc87cbb980d2ddeec3d60b59a..d88742de66c42d1ba6d7183cf0b1b9b7a803f4ad 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -625,7 +625,7 @@ public class ServerGamePacketListenerImpl
@@ -115,10 +115,10 @@ index 16d191e04234217f247137507a49711cb012d8f2..efa435a3b38e77378fa2bd738488a72d
  
          if (this.isSleeping()) {
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 5bb03de3574ae6f8648476f12b96e7764199af51..77b6f7a601d4e0f468ad90dea6bb793a2ad64961 100644
+index 629ffde97963eaece26b7b1c4ae0b6bc9a1751c9..cabd85b9bfd95eeae5eb294887546a284a606e23 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -184,6 +184,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -186,6 +186,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      public float hurtDir;
      public boolean affectsSpawning = true; // Paper - Affects Spawning API
      public net.kyori.adventure.util.TriState flyingFallDamage = net.kyori.adventure.util.TriState.NOT_SET; // Paper - flying fall damage

@@ -99,10 +99,10 @@ index fffb0a9d8c55c861910883fa0fde2f3c753d639a..76532d28dae7052acff2623808f05929
          private static final String PREFIX = "data:image/png;base64,";
          public static final Codec<ServerStatus.Favicon> CODEC = Codec.STRING.comapFlatMap(string -> {
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index cd151ec179e91ae68f72aace5bcd1e23a30498c3..f9f851e622dec328a6919347db319007f3992284 100644
+index f7cf2276893027413427d667ae3d1bb9905c46e4..1aea36743486f8b0f136c7153c846070a3e7c507 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -781,7 +781,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -784,7 +784,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          // Paper start - Add setting for proxy online mode status
          return properties.enforceSecureProfile
              && io.papermc.paper.configuration.GlobalConfiguration.get().proxies.isProxyOnlineMode()
@@ -144,7 +144,7 @@ index 591be71c2c5b05f8d5edbbe05e01e1de23669d31..1dcfd600b18efe8c7e33b81f40ceae68
          if (packet == null) {
              return;
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index a7e73d99ae4c4e47628dc511c9eef0f5a9574a0b..5b8a2715e3c47e64026f02a6e6077b7d769c8693 100644
+index a0de538e11f30e9757ee509a0e960c3d534b6196..41844dd056cea7526c1f739947cf12ab0ed77307 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -1204,7 +1204,7 @@ public abstract class PlayerList {

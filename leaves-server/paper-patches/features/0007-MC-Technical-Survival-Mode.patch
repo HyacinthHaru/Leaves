@@ -6,10 +6,10 @@ Subject: [PATCH] MC Technical Survival Mode
 Will automatically overwrite some configuration after startup
 
 diff --git a/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java b/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
-index b23650befb0eb0f3a43c9a60a03453a91e0561d5..abbd3266dd12b9e2c5891258c0f9882144fbb4d4 100644
+index 59c881bee3313a88df158de375507990ad9dfe59..76c60187341631137f2857a5999528a0b40a1568 100644
 --- a/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
 +++ b/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
-@@ -381,7 +381,11 @@ public class PaperConfigurations extends Configurations<GlobalConfiguration, Wor
+@@ -392,7 +392,11 @@ public class PaperConfigurations extends Configurations<GlobalConfiguration, Wor
      public WorldConfiguration createWorldConfig(final ContextMap contextMap) {
          final String levelKey = contextMap.require(WORLD_KEY).toString();
          try {
@@ -22,7 +22,7 @@ index b23650befb0eb0f3a43c9a60a03453a91e0561d5..abbd3266dd12b9e2c5891258c0f98821
          } catch (IOException exception) {
              throw new RuntimeException("Could not create world config for " + levelKey, exception);
          }
-@@ -405,6 +409,7 @@ public class PaperConfigurations extends Configurations<GlobalConfiguration, Wor
+@@ -416,6 +420,7 @@ public class PaperConfigurations extends Configurations<GlobalConfiguration, Wor
                  WORLD_CONFIG_INSTANCES.put(contextMap, level.paperConfig()); // fallbacks must read the instance the reloader populates
                  this.createWorldConfig(contextMap, reloader(this.worldConfigClass, level.paperConfig()));
              }

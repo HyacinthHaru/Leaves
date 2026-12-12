@@ -18,10 +18,10 @@ index 0a63e730be88f9e2bb9426ada481bd9dc54efde1..6571b35b5c9954736f0084878e3a239f
              } else {
                  this.followingPlayer = null;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index b3f4cf80e5e910aa54e4e480b48724cb0c863a3e..5bb03de3574ae6f8648476f12b96e7764199af51 100644
+index 0e51ebf9850bb2ef18500579fec3ef60c2980924..629ffde97963eaece26b7b1c4ae0b6bc9a1751c9 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -258,8 +258,8 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -260,8 +260,8 @@ public abstract class Player extends Avatar implements ContainerUser {
  
      @Override
      public void tick() {
@@ -32,7 +32,7 @@ index b3f4cf80e5e910aa54e4e480b48724cb0c863a3e..5bb03de3574ae6f8648476f12b96e776
              this.setOnGround(false);
          }
  
-@@ -386,7 +386,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -388,7 +388,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.SWIMMING)) {
              Pose desiredPose = this.getDesiredPose();
              Pose actualPose;
@@ -41,7 +41,7 @@ index b3f4cf80e5e910aa54e4e480b48724cb0c863a3e..5bb03de3574ae6f8648476f12b96e776
                  actualPose = desiredPose;
              } else if (this.canPlayerFitWithinBlocksAndEntitiesWhen(Pose.CROUCHING)) {
                  actualPose = Pose.CROUCHING;
-@@ -515,7 +515,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -517,7 +517,7 @@ public abstract class Player extends Avatar implements ContainerUser {
          this.checkInventoryMaps(); // Paper - Rework map holder tracking - inventory and equipment have been ticked, maps that were not ticked have left the inventory
          this.yHeadRot = this.getYRot();
          this.setSpeed((float)this.getAttributeValue(Attributes.MOVEMENT_SPEED));
@@ -50,7 +50,7 @@ index b3f4cf80e5e910aa54e4e480b48724cb0c863a3e..5bb03de3574ae6f8648476f12b96e776
              AABB pickupArea;
              if (this.isPassenger() && !this.getVehicle().isRemoved()) {
                  pickupArea = this.getBoundingBox().minmax(this.getVehicle().getBoundingBox()).inflate(1.0, 0.0, 1.0);
-@@ -1876,6 +1876,31 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1885,6 +1885,31 @@ public abstract class Player extends Avatar implements ContainerUser {
          return this.gameMode() == GameType.SPECTATOR;
      }
  

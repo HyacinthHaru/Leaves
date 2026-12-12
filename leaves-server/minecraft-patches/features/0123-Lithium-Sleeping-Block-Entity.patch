@@ -86,7 +86,7 @@ index d8cacf975c2c35e5fe7370bd5b007fbe0d4bd031..335e52e61606fb1a13f984026ead1044
          }
      }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 4a6c894b592695b0c72994247eab518f28d5ea5a..5fc9becf51223b2d719deacdfd939cca2b860183 100644
+index 0fef1d5ae74a3e282a71f1debf4cc7304cec1582..97844dbbf2ddc5c40c076257d7928901f963fd1f 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -2813,6 +2813,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -307,7 +307,7 @@ index 02a04916fa6297b5895c0074045f7269817bf2e5..d97bcfc4734494f740927acda306f418
          for (int i = 0; i < container.getContainerSize(); i++) {
              ItemStack itemStack = container.getItem(i);
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index 0f21fd0581d72e89ca24d0e5511d60d2ae441015..d8e5aa4e43adeebecdc107d3ff10542039247c68 100644
+index 17fb94c0b9695a665c802b19aa7f0dbb109fd8c5..b319d42f87d48cd46a33f877f097633daec5a20d 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
 @@ -98,8 +98,12 @@ import org.apache.commons.lang3.function.TriConsumer;
@@ -324,7 +324,7 @@ index 0f21fd0581d72e89ca24d0e5511d60d2ae441015..d8e5aa4e43adeebecdc107d3ff105420
      private static final List<Component> OP_NBT_WARNING = List.of(
          Component.translatable("item.op_warning.line1").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
          Component.translatable("item.op_warning.line2").withStyle(ChatFormatting.RED),
-@@ -1011,6 +1015,7 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -1021,6 +1025,7 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
      // CraftBukkit end
  
      public <T> @Nullable T set(final DataComponentType<T> type, final @Nullable T value) {
@@ -332,7 +332,7 @@ index 0f21fd0581d72e89ca24d0e5511d60d2ae441015..d8e5aa4e43adeebecdc107d3ff105420
          return this.components.set(type, value);
      }
  
-@@ -1344,6 +1349,23 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -1354,6 +1359,23 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
      }
  
      public void setCount(final int count) {
@@ -356,7 +356,7 @@ index 0f21fd0581d72e89ca24d0e5511d60d2ae441015..d8e5aa4e43adeebecdc107d3ff105420
          this.count = count;
      }
  
-@@ -1411,4 +1433,90 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -1421,4 +1443,90 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
              .or(() -> Optional.ofNullable(this.getItem().getItemDamageSource(attacker)))
              .orElseGet(attacker::createDamageSource);
      }
@@ -2442,7 +2442,7 @@ index 3497667bec5b7a6b766250ea2e3326db45741f1e..7f7bd8964940974aadefdf52e58c4957
 +    // Leaves end - Lithium Sleeping Block Entity
  }
 diff --git a/net/minecraft/world/level/block/state/BlockBehaviour.java b/net/minecraft/world/level/block/state/BlockBehaviour.java
-index 07c9538e778540df6a33385e4b96105adc778e34..f64eb5737564b74da674ff2dc0cb908e29bb1ffb 100644
+index a17816888108dedc9e821d4f3f582bb5adf20a97..da0bf5da2744b2b97ea3d3599f3435104689ea3d 100644
 --- a/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
 @@ -85,7 +85,7 @@ import net.minecraft.world.phys.shapes.Shapes;

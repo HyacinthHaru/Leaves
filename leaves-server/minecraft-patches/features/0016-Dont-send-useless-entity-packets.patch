@@ -6,10 +6,10 @@ Subject: [PATCH] Dont send useless entity packets
 This patch is Powered by Purpur(https://github.com/PurpurMC/Purpur)
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index c5be41e66a62282913dacc2d9b3d551367ca3331..ac9df5bf470785a29ec545a8b0fe10f457692a50 100644
+index f3154bc448a990bbb18b2f58144d639a21678e1f..e9686fdad08767f1ebc94d9e4eb0705e26a0b2c4 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -184,6 +184,11 @@ public class ServerEntity {
+@@ -186,6 +186,11 @@ public class ServerEntity {
                      boolean shouldSendPosition = positionChanged || this.tickCount % 60 == 0;
                      packet = this.createMovePacket(position, yRotn, xRotn, shouldSendPosition, shouldSendRotation);
                  }
@@ -21,7 +21,7 @@ index c5be41e66a62282913dacc2d9b3d551367ca3331..ac9df5bf470785a29ec545a8b0fe10f4
  
                  if (this.entity.needsSync || this.trackDelta || this.entity instanceof LivingEntity livingEntity && livingEntity.isFallFlying()) {
                      Vec3 movement = this.entity.getDeltaMovement();
-@@ -353,6 +358,23 @@ public class ServerEntity {
+@@ -355,6 +360,23 @@ public class ServerEntity {
      }
      // Paper end - Sync entity tracker on teleport
  

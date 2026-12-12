@@ -5,10 +5,10 @@ Subject: [PATCH] Disable packet limit
 
 
 diff --git a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-index 9ac126b51a739782c76b77676c2a64f417bf1860..6c6befee09f742fba0aedc56dedaa82087cbfe88 100644
+index c997a5c6c6a4c7e4025ca034b50c9cf06183b0de..06ac0af9b65f7d1defcdba5691ac0ce5dbf0d92b 100644
 --- a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
 +++ b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-@@ -464,7 +464,7 @@ public class GlobalConfiguration extends ConfigurationPart {
+@@ -510,7 +510,7 @@ public class GlobalConfiguration extends ConfigurationPart {
              }
  
              public boolean isEnabled() {
@@ -16,4 +16,4 @@ index 9ac126b51a739782c76b77676c2a64f417bf1860..6c6befee09f742fba0aedc56dedaa820
 +                return !org.leavesmc.leaves.LeavesConfig.modify.disablePacketLimit && (this.interval > 0.0 && this.maxPacketRate > 0.0); // Leaves - disable packet limit
              }
  
-             public enum ViolateAction {
+             PacketLimit disabled() {

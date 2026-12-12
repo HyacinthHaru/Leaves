@@ -22,7 +22,7 @@ index 140a4cc79b0da2ea48b081d19acbc647231a9a93..08eaa31030cdbf9a2c7b2ed41f78a373
          // Paper start - ignore and warn about illegal addEntity calls instead of crashing server
          if (!entity.valid || entity.level() != this.level || this.entityMap.containsKey(entity.getId())) {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 5fc9becf51223b2d719deacdfd939cca2b860183..ca19d5bbb563f946f42ba91a0f2197535ca04c2e 100644
+index 97844dbbf2ddc5c40c076257d7928901f963fd1f..edf132f14c3d22455c322cd7cdf544348882ad79 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -194,7 +194,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -35,7 +35,7 @@ index 5fc9becf51223b2d719deacdfd939cca2b860183..ca19d5bbb563f946f42ba91a0f219753
      public final io.papermc.paper.world.saveddata.PaperLevelOverrides serverLevelData; // Paper - type
      private final EntityTickList entityTickList = new EntityTickList();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 8f58ae55e12f2291da217dd6fd605c8f9749ad76..3a2c76b5ce3de385ec582c389dcc0df078ce3922 100644
+index 7f5f3f7572b24a97e81fd0a26a53f6e03a0bfb56..0cb4e3ab52cd102517f4ed9a571500ed6280d3d8 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -259,7 +259,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -48,10 +48,10 @@ index 8f58ae55e12f2291da217dd6fd605c8f9749ad76..3a2c76b5ce3de385ec582c389dcc0df0
      protected ServerRecipeBook recipeBook; // Leaves - not final and private -> protected
      private @Nullable Vec3 levitationStartPos;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 8e40e53d52440582f472e4a6b95fd244d819011c..b377b5d406b815562cdbf35a775f88c7b5f5be06 100644
+index 615c47d8561cfd573d3ee25dd3e754b8f2034d76..4bef40b518d3cb6aff203eae81e5008aea1e5e04 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -165,7 +165,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -167,7 +167,7 @@ public abstract class Player extends Avatar implements ContainerUser {
      protected FoodData foodData = new FoodData();
      protected int jumpTriggerTime;
      public int takeXpDelay;

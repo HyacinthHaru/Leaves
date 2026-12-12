@@ -5,10 +5,10 @@ Subject: [PATCH] Disable offline warn if use proxy
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 2144cd8b2750c80f229bbab91e1fff6b3645d507..7bca72f64c486d3ce2c6dcdfc0ebfeb46beb5bfc 100644
+index 8d147d9bac224c98ea72514b72a5890cc57a7686..7bdc4bbc6d054780b936b8a5f02220e71619eebb 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -310,7 +310,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -313,7 +313,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          String proxyFlavor = (io.papermc.paper.configuration.GlobalConfiguration.get().proxies.velocity.enabled) ? "Velocity" : "BungeeCord";
          String proxyLink = (io.papermc.paper.configuration.GlobalConfiguration.get().proxies.velocity.enabled) ? "https://docs.papermc.io/velocity/security" : "http://www.spigotmc.org/wiki/firewall-guide/";
          // Paper end - Add Velocity IP Forwarding Support

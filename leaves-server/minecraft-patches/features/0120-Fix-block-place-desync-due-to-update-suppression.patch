@@ -5,11 +5,11 @@ Subject: [PATCH] Fix block place desync due to update suppression
 
 
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index 3a406dcceaa37d90809b7de1315ff9eb249c123d..0e29e3e55fd4574a6ad0878de58c9a24cf58c00d 100644
+index 1cfb927b4e777a161246f58ed1079dd7eddaba73..17fb94c0b9695a665c802b19aa7f0dbb109fd8c5 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -399,8 +399,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
-             List<net.minecraft.world.level.block.entity.BlockEntity> capturedBlockEntities;
+@@ -402,8 +402,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+             List<net.minecraft.world.entity.item.ItemEntity> capturedDrops; // Paper - Don't leak drops of reverted block changes
              org.bukkit.TreeType treeType;
              InteractionResult result;
 +            // Leaves start - fix block place desync due to update suppression
@@ -27,7 +27,7 @@ index 3a406dcceaa37d90809b7de1315ff9eb249c123d..0e29e3e55fd4574a6ad0878de58c9a24
              } finally {
                  level.captureBlockStates = false;
                  level.captureTreeGeneration = false;
-@@ -515,11 +525,17 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -524,12 +534,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
                      }
  
                      player.awardStat(Stats.ITEM_USED.get(usedItem));
@@ -42,6 +42,7 @@ index 3a406dcceaa37d90809b7de1315ff9eb249c123d..0e29e3e55fd4574a6ad0878de58c9a24
                  return result;
                  // CraftBukkit end
              } else {
+                 capturedDrops.forEach(level::addFreshEntity); // Paper - Don't leak drops of reverted block changes
 +                if (ue != null) throw ue; // Leaves - fix block place desync due to update suppression
                  return result;
              }
@@ -180,7 +181,7 @@ index 736f5fd76f4a86ab16740904b5c0823413d65cd2..a4e92f3011675def546d99eedc3fda2e
      protected void loadAdditional(final ValueInput input) {
          super.loadAdditional(input);
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 9e674ee08f9a8ec481bb107fac5f926083511e0b..e0fdbcd2abfe02808099d492a5abf289625acfc8 100644
+index 8dc6e30df1120910133dc3c6b622608e7409dfcd..4ab1e61b73405e1951d152a659aa02a93adaeb48 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -78,6 +78,16 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen

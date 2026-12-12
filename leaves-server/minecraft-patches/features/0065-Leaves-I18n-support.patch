@@ -26,10 +26,10 @@ index 9b1f559ae9ff7b7b19c54fb515abfdcb5e7f3718..f76c7ed2c1ec54f1e03c4587b0776155
              loadFromJson(stream, output);
          } catch (IOException | JsonParseException e) {
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index 841cd7f412e2824d91f09684ca4210631b4c7ec4..c4259281647652a9ae5a5dd8ddaa92b8131b0fe9 100644
+index 57e126d31ea9a6027ab053c7ee652d6c40fae45b..5e2b8ccf93784e645edb95915756cbacfc181ee2 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -158,6 +158,8 @@ public class Main {
+@@ -172,6 +172,8 @@ public class Main {
                  return;
              }
  
@@ -39,10 +39,10 @@ index 841cd7f412e2824d91f09684ca4210631b4c7ec4..c4259281647652a9ae5a5dd8ddaa92b8
              String awtException = io.papermc.paper.util.ServerEnvironment.awtDependencyCheck();
              if (awtException != null) {
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index f9f851e622dec328a6919347db319007f3992284..2144cd8b2750c80f229bbab91e1fff6b3645d507 100644
+index 1aea36743486f8b0f136c7153c846070a3e7c507..8d147d9bac224c98ea72514b72a5890cc57a7686 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -255,6 +255,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -258,6 +258,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
  
          org.leavesmc.leaves.LeavesConfig.init((java.io.File) options.valueOf("leaves-settings")); // Leaves - Server Config
          this.getBotList().loadResumeBotInfo(); // Leaves - load resident bot info

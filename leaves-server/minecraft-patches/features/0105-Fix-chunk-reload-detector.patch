@@ -5,10 +5,10 @@ Subject: [PATCH] Fix chunk reload detector
 
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index ac9df5bf470785a29ec545a8b0fe10f457692a50..f7d43a7320810d0c7d78939d03fd19284e7c2d52 100644
+index e9686fdad08767f1ebc94d9e4eb0705e26a0b2c4..cb970c970782d9b91fc4cb30ab010dff61cd8d01 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -481,7 +481,7 @@ public class ServerEntity {
+@@ -478,7 +478,7 @@ public class ServerEntity {
              if (!slots.isEmpty()) {
                  broadcast.accept(new ClientboundSetEquipmentPacket(this.entity.getId(), slots, true)); // Paper - data sanitization
              }

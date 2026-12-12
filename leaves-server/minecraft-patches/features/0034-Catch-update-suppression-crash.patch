@@ -31,7 +31,7 @@ index b39ed51f68907a6ff0f547e4b833265a63773090..cd25e9fef2e21d6dfe9a2a243c00faf0
                          throw PacketUtils.makeReportedException(e, (Packet<? extends T>)this.packet, this.listener);
                      }
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 376b3a9c581892d478bc1a70725d25b0402aea67..557a02539bbc51743b8efaa1e468d0925142a181 100644
+index 066846349068c9468a665baeebe458f6f040d440..9cdcc88a2568bf09f695fe990bc482daf7d70dfd 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -1817,10 +1817,20 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -59,7 +59,7 @@ index 376b3a9c581892d478bc1a70725d25b0402aea67..557a02539bbc51743b8efaa1e468d092
  
              profiler.pop();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 9b62a82de8f88177e54b5f040e8aa5948848be48..ed39be7d6e5b1d3ce55ef5c5fbe568d8409c647c 100644
+index c226a6cdcf55c35095b872c2bc3ed10151224202..56df789483aebf3356ba37a38d24757c8b87f697 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -913,6 +913,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -75,10 +75,10 @@ index 9b62a82de8f88177e54b5f040e8aa5948848be48..ed39be7d6e5b1d3ce55ef5c5fbe568d8
                                              if (throwable instanceof ThreadDeath) throw throwable; // Paper
                                              // Paper start - Prevent block entity and entity crashes
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index b52db23c3c20ca3a971037083504b9a6c3e78a7d..20a2c76b075aeaf2a13573f0935219a8a31d1afd 100644
+index a9534e247108279eb2078c2787dc2bb9f6d07a15..d44ae40a9eceb9ab5e4caf6e567e3c2cd58940d4 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -962,6 +962,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -957,6 +957,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                  ((org.bukkit.craftbukkit.CraftWorldBorder) this.getBukkitEntity().getWorldBorder()).getHandle().tick();
              }
              // CraftBukkit end
