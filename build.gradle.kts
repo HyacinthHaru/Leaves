@@ -4,7 +4,7 @@ import java.util.Locale
 
 plugins {
     java
-    id("org.leavesmc.leavesweight.patcher") version "2.2.0-SNAPSHOT" // Leaves - 26.1 line uses leavesweight 2.2.0
+    id("org.leavesmc.leavesweight.patcher") version "2.2.0-SNAPSHOT"
 }
 
 subprojects {

@@ -73,7 +73,7 @@ index 066758553ea1967576383a8922cccee18f778400..53432441a1f6a61e3d85fa04b381d358
          boolean extend = this.getNeighborSignal(level, pos, direction);
          if (extend && !state.getValue(EXTENDED)) {
 diff --git a/net/minecraft/world/level/redstone/NeighborUpdater.java b/net/minecraft/world/level/redstone/NeighborUpdater.java
-index 747fa2e4fab4b357652f1b166b2190aaad01d72d..6fa4449acbc063f040182c82209e992aab01e2e2 100644
+index b956d9a3492fd620f5507a1e10e250606914584a..c4bc1aca0cb1673292ddc57e755ff1627a88ac43 100644
 --- a/net/minecraft/world/level/redstone/NeighborUpdater.java
 +++ b/net/minecraft/world/level/redstone/NeighborUpdater.java
 @@ -40,9 +40,14 @@ public interface NeighborUpdater {

@@ -97,7 +97,7 @@ public class Recorder extends Connection {
         metaData.mcversion = SharedConstants.getCurrentVersion().id();
 
         // TODO start event
-        this.savePacket(new ClientboundLoginFinishedPacket(photographer.getGameProfile(), java.util.UUID.randomUUID(), (byte) 0), ConnectionProtocol.LOGIN); // Leaves - 26.2: sessionId added
+        this.savePacket(new ClientboundLoginFinishedPacket(photographer.getGameProfile(), java.util.UUID.randomUUID(), (byte) 0), ConnectionProtocol.LOGIN);
         this.startConfiguration();
 
         savePacket(ClientboundPlayerPositionPacket.of(photographer.getId(), PositionMoveRotation.of(photographer), Collections.emptySet()));
@@ -216,7 +216,7 @@ public class Recorder extends Connection {
         }
 
         if (recorderOption.forceDayTime != -1 && packet instanceof ClientboundSetTimePacket(long gameTime, java.util.Map<net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.world.clock.ClockNetworkState> clockUpdates)) {
-            // Leaves - freeze each world clock at forceDayTime within its current day, keeping the day count (mirrors ServerPlayer#getDefaultClockTime: floor to day start + offset)
+            // Leaves - keep the day count when overriding the time of day
             packet = new ClientboundSetTimePacket(
                 gameTime,
                 net.minecraft.util.Util.mapValues(

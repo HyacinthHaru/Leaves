@@ -183,14 +183,14 @@ index e78a5ff643ca4b6cec124444798f97babd3c23df..f47bebd8823df777ed9dbd7a2ca55d15
  
      @Deprecated
 diff --git a/net/minecraft/world/level/redstone/NeighborUpdater.java b/net/minecraft/world/level/redstone/NeighborUpdater.java
-index 1cfd1ad78d6c4d39de47d134d1c8c63748021404..747fa2e4fab4b357652f1b166b2190aaad01d72d 100644
+index 1cfd1ad78d6c4d39de47d134d1c8c63748021404..b956d9a3492fd620f5507a1e10e250606914584a 100644
 --- a/net/minecraft/world/level/redstone/NeighborUpdater.java
 +++ b/net/minecraft/world/level/redstone/NeighborUpdater.java
 @@ -49,6 +49,14 @@ public interface NeighborUpdater {
                  BlockState newState = currentState.updateShape(level, level, pos, direction, neighborPos, neighborState, level.getRandom());
                  Block.updateOrDestroy(currentState, newState, level, pos, updateFlags, updateLimit);
              } catch (Throwable t) {
-+                // Leaves start - update suppression crash fix - Mojang added this try/catch to executeShapeUpdate in 26.1.2; mirror executeUpdate so UpdateSuppressionException is not wrapped into ReportedException (keeps downstream catchers working)
++                // Leaves start - update suppression crash fix
 +                if (org.leavesmc.leaves.LeavesConfig.modify.updateSuppressionCrashFix) {
 +                    if (t instanceof org.leavesmc.leaves.util.UpdateSuppressionException ue) {
 +                        throw ue;

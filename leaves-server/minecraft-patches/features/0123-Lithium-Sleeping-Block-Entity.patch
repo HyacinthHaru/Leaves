@@ -611,7 +611,7 @@ index 2cc394a000562e06448205e456aafc857d740e7c..37c5d59a9a36640d1d239ef2da957b84
 +    // Leaves end - Lithium Sleeping Block Entity
  }
 diff --git a/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java b/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
-index d7eb5f0b6bed4e9d89a0906246cfcc3cb0f8fcb3..73154d5269d787133c476a0e53c37eced8f9d72d 100644
+index d7eb5f0b6bed4e9d89a0906246cfcc3cb0f8fcb3..a9bfd684c10d4c234ce20624ee42fe6e001417dc 100644
 --- a/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java
 @@ -44,7 +44,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
@@ -670,7 +670,7 @@ index d7eb5f0b6bed4e9d89a0906246cfcc3cb0f8fcb3..73154d5269d787133c476a0e53c37ece
 +    }
 +
 +    private void checkSleep(BlockState state) {
-+        if (this.litTimeRemaining <= 0 && this.cookingTimer == 0 && (state.is(net.minecraft.world.level.block.Blocks.FURNACE) || state.is(net.minecraft.world.level.block.Blocks.BLAST_FURNACE) || state.is(net.minecraft.world.level.block.Blocks.SMOKER)) && this.level != null) { // Leaves - Paper 26.1 fix
++        if (this.litTimeRemaining <= 0 && this.cookingTimer == 0 && (state.is(net.minecraft.world.level.block.Blocks.FURNACE) || state.is(net.minecraft.world.level.block.Blocks.BLAST_FURNACE) || state.is(net.minecraft.world.level.block.Blocks.SMOKER)) && this.level != null) {
 +            this.lithium$startSleeping();
 +        }
 +    }
@@ -1428,7 +1428,7 @@ index c669d0ad531fc43bb7799bd011ed73ccf7b6244a..80614ca6a6207278bc91b7f5a402bb08
 +    // Leaves end - Lithium Sleeping Block Entity
  }
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 4ab1e61b73405e1951d152a659aa02a93adaeb48..01e6556ecfad7de284d5ab0277187413e8055a64 100644
+index 4ab1e61b73405e1951d152a659aa02a93adaeb48..1818c79f8fb53ed8d4cfce5581542e294f016da6 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -27,8 +27,29 @@ import net.minecraft.world.level.storage.ValueInput;
@@ -1596,7 +1596,7 @@ index 4ab1e61b73405e1951d152a659aa02a93adaeb48..01e6556ecfad7de284d5ab0277187413
      }
 +
 +    // Leaves start - Lithium Sleeping Block Entity
-+    private LevelChunk.@org.jspecify.annotations.Nullable RebindableTickingBlockEntityWrapper tickWrapper = null; // Leaves - Paper 26.1 fix
++    private LevelChunk.@org.jspecify.annotations.Nullable RebindableTickingBlockEntityWrapper tickWrapper = null;
 +    @Nullable private TickingBlockEntity sleepingTicker = null;
 +    private long myModCountAtLastInsert, myModCountAtLastExtract, myModCountAtLastItemCollect;
 +    private boolean skipNextSleepCheckAfterCooldown = false;
@@ -1744,7 +1744,7 @@ index 4ab1e61b73405e1951d152a659aa02a93adaeb48..01e6556ecfad7de284d5ab0277187413
 +    }
 +
 +    @Override
-+    public LevelChunk.@org.jspecify.annotations.Nullable RebindableTickingBlockEntityWrapper lithium$getTickWrapper() { // Leaves - Paper 26.1 fix
++    public LevelChunk.@org.jspecify.annotations.Nullable RebindableTickingBlockEntityWrapper lithium$getTickWrapper() {
 +        return tickWrapper;
 +    }
 +
@@ -2033,7 +2033,7 @@ index 4ab1e61b73405e1951d152a659aa02a93adaeb48..01e6556ecfad7de284d5ab0277187413
 +            //Remember failed entity search timestamp. This allows shortcutting if no entity movement happens.
 +            return null;
 +        }
-+        Container inventory = inventoryEntities.get(world.getRandom().nextInt(inventoryEntities.size())); // Leaves - Paper 26.1 fix
++        Container inventory = inventoryEntities.get(world.getRandom().nextInt(inventoryEntities.size()));
 +        if (inventory instanceof LithiumInventory optimizedInventory) {
 +            LithiumStackList insertInventoryStackList = InventoryHelper.getLithiumStackList(optimizedInventory);
 +            if (inventory != this.insertInventory || this.insertStackList != insertInventoryStackList) {
@@ -2099,7 +2099,7 @@ index 4ab1e61b73405e1951d152a659aa02a93adaeb48..01e6556ecfad7de284d5ab0277187413
 +            //shortcutting the entity present case requires checking its change counter
 +            return null;
 +        }
-+        Container inventory = inventoryEntities.get(world.getRandom().nextInt(inventoryEntities.size())); // Leaves - Paper 26.1 fix
++        Container inventory = inventoryEntities.get(world.getRandom().nextInt(inventoryEntities.size()));
 +        if (inventory instanceof LithiumInventory optimizedInventory) {
 +            LithiumStackList extractInventoryStackList = InventoryHelper.getLithiumStackList(optimizedInventory);
 +            if (inventory != this.extractInventory || this.extractStackList != extractInventoryStackList) {
