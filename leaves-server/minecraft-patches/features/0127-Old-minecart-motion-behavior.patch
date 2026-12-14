@@ -13,18 +13,22 @@ As part of: CPCA (https://github.com/liuyuexiaoyu1/carpet_pc_additon)
 Licensed under: MIT (https://mit-license.org)
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 71d6631cde8928c471a6bc086821fab3d19428c7..77cdca25c5e2c8573f47807f9c8bb54ba99b03ce 100644
+index 79e0f1515cf96b84fda9f3649866321665724cbf..e8ea933ef7fcb874a62dd159927dcb73aa7169ca 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4415,7 +4415,7 @@ public abstract class Entity
-                 transition.relatives().contains(Relative.Y) ? 0.0 : passengerOffset.y(),
-                 transition.relatives().contains(Relative.Z) ? 0.0 : passengerOffset.z()
-             );
--        return transition.withPosition(passengerPos).withRotation(passengerYRot, passengerXRot).transitionAsPassenger();
-+        return org.leavesmc.leaves.LeavesConfig.modify.oldMC.oldMinecartMotionBehavior ? new TeleportTransition(transition.newLevel(), transition.position(), transition.deltaMovement(), 0, 0, transition.postTeleportTransition()) : transition.withPosition(passengerPos).withRotation(passengerYRot, passengerXRot).transitionAsPassenger(); // Leaves - old minecart motion behavior
-     }
- 
-     private void sendTeleportTransitionToPlayers(final ServerLevel serverLevel, final TeleportTransition transition) {
+@@ -4408,6 +4408,12 @@ public abstract class Entity
+         // The addition to the teleport transition allows existing callers to this method to not accidentally mutate the entity state.
+         if (transition.passengerTeleportationMode() == TeleportTransition.PassengerTeleportationMode.POSITION_RIDER) this.positionRider(passenger);
+         // Paper end - reposition entity as rider when teleporting via API call
++        // Leaves start - old minecart motion behavior
++        if (org.leavesmc.leaves.LeavesConfig.modify.oldMC.oldMinecartMotionBehavior) {
++            Vec3 position = PositionMoveRotation.calculateAbsolute(PositionMoveRotation.of(this), PositionMoveRotation.of(transition), transition.relatives()).position();
++            return new TeleportTransition(transition.newLevel(), position, transition.deltaMovement(), 0, 0, transition.postTeleportTransition());
++        }
++        // Leaves end - old minecart motion behavior
+         Vec3 passengerOffset = passenger.position().subtract(this.position());
+         Vec3 passengerPos = transition.position()
+             .add(
 diff --git a/net/minecraft/world/level/block/NetherPortalBlock.java b/net/minecraft/world/level/block/NetherPortalBlock.java
 index a942392a9d5eff4465d77010e3ae85ab2dd93a15..bff4e07c8a7997bfc5a040f1e309612e671a573e 100644
 --- a/net/minecraft/world/level/block/NetherPortalBlock.java
