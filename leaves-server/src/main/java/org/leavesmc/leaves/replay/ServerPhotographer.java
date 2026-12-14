@@ -80,6 +80,7 @@ public class ServerPhotographer extends ServerPlayer {
     public void tick() {
         this.lastPos = this.blockPosition();
         super.tick();
+        this.sendMapUpdates();
 
         if (getServer().getTickCount() % 10 == 0) {
             connection.resetPosition();

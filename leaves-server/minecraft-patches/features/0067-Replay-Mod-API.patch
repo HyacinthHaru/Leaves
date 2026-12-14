@@ -306,6 +306,17 @@ index 781b46340bcee0bebfe2a5ba5ebe9998d731252c..9bca8bb1de37aa5ee6342e55bc51c5b0
                      ServerLevel.this.realPlayers.remove(player);
                  }
                  // Leaves end - skip
+diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
+index 43dbd1219295f3a53035c173dc636b387410077f..268fcb99a147b4f849dd43e1fd28be0170343217 100644
+--- a/net/minecraft/server/level/ServerPlayer.java
++++ b/net/minecraft/server/level/ServerPlayer.java
+@@ -927,5 +927,5 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+     // Paper start - Rework map holder tracking
+     // Sends updates for every map the player holds, both carried and viewed in item frames, at the rates decided by each holder
+-    private void sendMapUpdates() {
++    protected void sendMapUpdates() { // Leaves - private -> protected
+         this.mapUpdateTick++;
+         if (this.subscribedMaps.isEmpty()) {
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
 index 51c26bc8803504967505f036cda2a7a8138c42b0..51b74ce639bb0553c5111f24bd5963d7dc0923fb 100644
 --- a/net/minecraft/server/players/PlayerList.java

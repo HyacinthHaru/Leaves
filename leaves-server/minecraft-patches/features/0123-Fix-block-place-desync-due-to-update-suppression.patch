@@ -5,11 +5,11 @@ Subject: [PATCH] Fix block place desync due to update suppression
 
 
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index b3b6e1791332c7a5f6104854e1142311463cea35..4581b121f56d7967dacc9dcd08000b8bc918a294 100644
+index ea0a9f584155f7ca8ea3302fe5038dd2bbce6cc4..8e681572bc72fc9838102926a561640d4ce699ad 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -396,8 +396,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
-             List<net.minecraft.world.level.block.entity.BlockEntity> capturedBlockEntities;
+@@ -399,8 +399,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+             List<net.minecraft.world.entity.item.ItemEntity> capturedDrops; // Paper - Don't leak drops of reverted block changes
              org.bukkit.TreeType treeType;
              InteractionResult result;
 +            // Leaves start - fix block place desync due to update suppression
@@ -27,7 +27,7 @@ index b3b6e1791332c7a5f6104854e1142311463cea35..4581b121f56d7967dacc9dcd08000b8b
              } finally {
                  level.captureBlockStates = false;
                  level.captureTreeGeneration = false;
-@@ -512,11 +522,14 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -522,12 +532,15 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
                      player.awardStat(Stats.ITEM_USED.get(usedItem));
                      ItemStack transformTo = success.heldItemTransformedTo() == null ? this : success.heldItemTransformedTo();
                      ItemStack resultItemStack = transformTo.applyAfterUseComponentSideEffects(player, stackBeforeUse);
@@ -38,6 +38,7 @@ index b3b6e1791332c7a5f6104854e1142311463cea35..4581b121f56d7967dacc9dcd08000b8b
                  return result;
                  // CraftBukkit end
              } else {
+                 capturedDrops.forEach(level::addFreshEntity); // Paper - Don't leak drops of reverted block changes
 +                if (ue != null) throw ue; // Leaves - fix block place desync due to update suppression
                  return result;
              }
