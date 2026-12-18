@@ -123,15 +123,15 @@ index 073a3bbf1b1db7eac83cf35412543f370fa089ee..0f412551685a8ea76be3b389e0782e57
          if (diff > 0) {
              targetStack.grow(diff);
 diff --git a/net/minecraft/world/entity/item/ItemEntity.java b/net/minecraft/world/entity/item/ItemEntity.java
-index 0bada2b92200141e5a01e738400e0a82af3ea4a3..18647027d9d43aa2c4db0cffbae10d2360c003af 100644
+index bdb61c5b44f850bf22e67409a44cbb51188a09ce..8259dcd82992a6b0d7d4aabc4d1a7aec1454e70a 100644
 --- a/net/minecraft/world/entity/item/ItemEntity.java
 +++ b/net/minecraft/world/entity/item/ItemEntity.java
-@@ -271,10 +271,15 @@ public class ItemEntity extends Entity implements TraceableEntity {
- 
-     private boolean isMergable() {
-         ItemStack item = this.getItem();
--        return this.isAlive() && this.pickupDelay != 32767 && this.age != -32768 && this.age < this.despawnRate && item.getCount() < item.getMaxStackSize(); // Paper - Alternative item-despawn-rate
-+        return this.isAlive() && this.pickupDelay != 32767 && this.age != -32768 && this.age < this.despawnRate && item.getCount() < org.leavesmc.leaves.util.ItemOverstackUtils.getItemStackMaxCount(item); // Paper - Alternative item-despawn-rate // Leaves - item over-stack util
+@@ -275,10 +275,15 @@ public class ItemEntity extends Entity implements TraceableEntity {
+             && this.pickupDelay != INFINITE_PICKUP_DELAY
+             && this.age != INFINITE_LIFETIME
+             && this.age < this.despawnRate // Paper - Alternative item-despawn-rate
+-            && item.getCount() < item.getMaxStackSize();
++            && item.getCount() < org.leavesmc.leaves.util.ItemOverstackUtils.getItemStackMaxCount(item); // Leaves - item over-stack util
      }
  
      private void tryToMerge(final ItemEntity other) {
